@@ -1,0 +1,68 @@
+# Milestone 1 (check-in Nov 10): reproduce Fedorova, Kitch & Podimata's
+# truncated-SVD results on synthetic majority–minority data.
+# Notation: tau = learner's singular-value threshold (paper's alpha);
+#           alpha = fraction of majority users in the collective (ours).
+
+seeds: [0, 1, 2, 3, 4]
+resource_fraction: 0.5          # max share of CPU threads / GPU memory
+
+eta_sweep:                      # Exp A: welfare vs eta (fixed collective)
+  alpha: 0.5
+  composition: stratified       # paper's toy example uses "half of each item's fans"
+  eta: {start: 0.0, stop: 1.5, num: 151}
+
+alpha_sweep:                    # Exp B: success over (alpha, eta), by composition
+  alphas: {start: 0.05, stop: 1.0, num: 20}
+  eta: {start: 0.0, stop: 1.5, num: 61}
+  compositions: [random, stratified, concentrated, heavy, light]
+
+datasets:
+  # v1 App. example: exact numbers checked in tests (eta* = .886, SW 200 -> 210)
+  toy:
+    type: paper_toy
+    m_maj: 100
+    m_min: 10
+    tau: 3.872983346207417      # sqrt(15), as in the paper
+
+  # random block matrix close to the paper's assumptions (few popular items,
+  # near-binary profiles): theory's sufficient conditions can be satisfied
+  clean:
+    type: block
+    tau_position: 0.2           # geometric position of tau in (sigma1_min, sigma_kmaj)
+    # eta_sweep_alpha: 0.5      # optional per-dataset override of eta_sweep.alpha
+    config:
+      m_maj: 1000
+      n_maj: 4
+      k_maj: 4
+      m_min: 60
+      n_min: 3
+      k_min: 3
+      m_picky: 15
+      profile_density: 0.0
+      intensity_low: 0.9
+      picky_rating: [0.9, 1.0]
+      cluster_concentration: 200  # near-equal taste clusters (keeps sigma_kmaj up, AV down)
+
+  # richer block matrix: more items, graded ratings, heterogeneous intensity
+  rich:
+    type: block
+    tau_position: 0.2
+    config:
+      m_maj: 1000
+      n_maj: 40
+      k_maj: 4
+      m_min: 60
+      n_min: 20
+      k_min: 3
+      m_picky: 10
+      profile_density: 0.3
+      intensity_low: 0.5
+
+  # partially overlapping tastes (breaks the block structure; theory n/a).
+  # tau is taken from the underlying `rich` matrix.
+  rich_overlap:
+    type: overlap
+    base: rich
+    min_on_maj_prob: 0.3
+    maj_on_min_prob: 0.1
+    max_cross_rating: 0.4

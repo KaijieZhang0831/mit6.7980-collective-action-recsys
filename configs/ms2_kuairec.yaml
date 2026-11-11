@@ -1,0 +1,63 @@
+# MS2 on KuaiRec (real data; both axes change vs the synthetic block world).
+# "seeds" index the target video (3 different niche videos, each with its own target group)
+# and also seed training.
+out: results/ms2
+seeds: [0, 1, 2]
+workers: 1                      # runs alongside the synthetic job; raise when that finishes
+threads_per_worker: 4
+gpu_mem_fraction_total: 0.45
+throttle_s: 0.0
+duty: 0.35                      # ONE worker; briefly 0.7 on 11-10 14:03-19:11 (LightGCN peaks), back to 0.35 after user said only sustained 100% matters
+
+datasets:
+  kuairec:
+    type: kuairec
+    path: data/kuairec
+    pos_threshold: 2.0         # big-matrix impression is an interaction if watch_ratio >= 2
+    cap: 2.0                   # true preference = clip(watch_ratio, 0, 2) / 2 on the small matrix
+    reveal_frac: 0.2           # add 20% of each eval user's small-matrix positives (never a target video) to
+    reveal_seed: 0             # training; without it eval users had no eval-video history at all (11-10)
+    sanity_last: true          # sanity also reports temporal leave-last-out metrics for every model
+    welfare_topk: 10           # welfare = true-utility DCG@10 / ideal, seen items excluded
+    n_clusters: 8              # k-means on users' category mix (composition rules)
+    targets:
+      n: 3
+      pop_quantile: 0.25       # target video in the bottom quartile of training popularity
+      group_quantile: 0.01     # target group = small-matrix users who truly rank it in their top 1%
+      group_size: [15, 45]
+      seed: 0
+
+models:
+  svd:
+    tune: {svd_rank: [8, 16, 32, 64, 128]}
+  mf:
+    base: {dim: 64, batch_size: 8192}
+    tune: {lr: [0.001, 0.005], reg: [0.00001, 0.0001, 0.001, 0.01]}   # 0.01 added 11-10: lower regs overfit by epoch 20
+    tune_max_epochs: 100
+  lightgcn:
+    base: {dim: 64, n_layers: 3, batch_size: 8192}
+    tune: {lr: [0.001, 0.005], reg: [0.00001, 0.0001, 0.001, 0.01]}
+    tune_max_epochs: 300       # was 100: reg=0.001 still improving at the cap (11-10)
+  twotower:
+    base: {dim: 64, hidden: 128, dropout: 0.1, batch_size: 2048, reg: 0.000001, logq: true, use_uid: false}
+    tune: {lr: [0.001, 0.005], temperature: [0.05, 0.1, 0.2]}
+    tune_max_epochs: 30
+    tune_eval_every: 1
+    tune_patience: 4
+  sasrec:
+    base: {dim: 64, maxlen: 50, n_blocks: 2, n_heads: 1, batch_size: 6400, reg: 0.0, sas_windows: all, val_split: last}
+    # sas_windows all = train on every event; val_split last = tune on temporal leave-last-out, because
+    # KuaiRec drifts (item-popularity corr. first vs second half 0.13) and a random holdout penalises
+    # a next-item model (11-10; earlier records archived as tune_sasrec_*.jsonl)
+    tune: {lr: [0.001, 0.005], dropout: [0.2, 0.5]}
+    tune_max_epochs: 100
+    tune_eval_every: 2
+    tune_patience: 5
+
+grid:
+  compositions: [random, stratified, concentrated, heavy, light]
+  alphas: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0]
+  n_fake: [1, 3, 5, 10]
+  position: random
+  batch_K: {mf: 16, lightgcn: 8, sasrec: 12}
+grid_order: [mf, svd, sasrec, lightgcn, twotower]   # 11-10 19:xx: fast models first after crash; LightGCN ~13 h/seed

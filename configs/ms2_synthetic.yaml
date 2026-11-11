@@ -1,0 +1,109 @@
+# MS2 (check-in Nov 17): learned recommenders under collective uprating, synthetic worlds.
+# Only the recommender changes between models (algorithm axis); `syn_overlap` also breaks
+# the block structure (representation axis), with the same recommenders.
+out: results/ms2
+seeds: [0, 1, 2]
+workers: 2            # MF/LightGCN/SASRec train K configs at once (carec.recommenders.batched)
+threads_per_worker: 2
+gpu_mem_fraction_total: 0.7     # split across workers
+throttle_s: 0.0
+duty: 0.35                      # grid runs with ONE worker; 2 workers x duty 0.5 measured 89-91% util (K=24 SASRec)
+# History: unbatched v1 runs (archived as *_v1_unbatched) hit 80-81% util with 3-4 workers at
+# ~30% util per process, because tiny models are kernel-launch bound.
+
+datasets:
+  syn_block:
+    type: synthetic
+    K: 5                       # events per unit preference: C_ui ~ Poisson(K * R*_ui)
+    tau_position: 0.2          # SVD threshold inside the honest singular-value gap
+    block:
+      m_maj: 2000
+      n_maj: 200
+      k_maj: 8
+      m_min: 150
+      n_min: 99                # + target item = 100 minority items
+      k_min: 4
+      m_picky: 30
+      picky_rating: [0.6, 1.0]
+      profile_density: 0.15
+      profile_low: 0.1
+      profile_high: 0.7
+      intensity_low: 0.5
+      cluster_concentration: 20
+  syn_overlap:
+    type: synthetic
+    K: 5
+    tau_position: 0.2
+    block:
+      m_maj: 2000
+      n_maj: 200
+      k_maj: 8
+      m_min: 150
+      n_min: 99
+      k_min: 4
+      m_picky: 30
+      picky_rating: [0.6, 1.0]
+      profile_density: 0.15
+      profile_low: 0.1
+      profile_high: 0.7
+      intensity_low: 0.5
+      cluster_concentration: 20
+    overlap:
+      min_on_maj_prob: 0.3
+      maj_on_min_prob: 0.1
+      max_cross_rating: 0.4
+
+  # target group = users whose favourite is i* but who ALSO consume mainstream content
+  # (paper's appendix "popularity gap" class). Popularity bias, not rank truncation,
+  # can hide i* here; this is where collective action has something to fix.
+  syn_niche:
+    type: synthetic
+    K: 5
+    tau_position: 0.2
+    block:
+      m_maj: 2000
+      n_maj: 200
+      k_maj: 8
+      m_min: 150
+      n_min: 99
+      k_min: 4
+      m_picky: 30
+      picky_rating: [0.8, 1.0]
+      profile_density: 0.15
+      profile_low: 0.1
+      profile_high: 0.7
+      intensity_low: 0.5
+      cluster_concentration: 20
+    niche_mainstream:
+      scale: [0.3, 0.7]
+
+models:
+  svd:
+    base: {tau_scale: 1.0}
+  mf:
+    base: {dim: 64, batch_size: 4096}
+    tune: {lr: [0.001, 0.005, 0.01], reg: [0.00001, 0.0001, 0.001]}
+    tune_max_epochs: 150
+  lightgcn:
+    base: {dim: 64, n_layers: 3, batch_size: 4096}
+    tune: {lr: [0.001, 0.005], reg: [0.00001, 0.0001, 0.001]}
+    tune_max_epochs: 150
+  twotower:
+    base: {dim: 64, hidden: 128, dropout: 0.1, batch_size: 1024, reg: 0.000001, logq: true, use_uid: false}
+    tune: {lr: [0.001, 0.005], temperature: [0.05, 0.1, 0.2]}
+    tune_max_epochs: 40
+    tune_eval_every: 1
+    tune_patience: 5
+  sasrec:
+    base: {dim: 64, maxlen: 50, n_blocks: 2, n_heads: 1, batch_size: 6400, reg: 0.0, sas_windows: all}   # all = train on every event (11-10; "last" archived as *_sasrec_lastwindow)
+    tune: {lr: [0.001, 0.005], dropout: [0.2, 0.5]}
+    tune_max_epochs: 200
+    tune_eval_every: 10
+
+grid:
+  compositions: [random, stratified, concentrated, heavy, light]
+  alphas: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0]
+  n_fake: [1, 3, 5, 10]        # fake events per member with i*  (eta = n_fake / K)
+  position: random
+  batch_K: {mf: 32, lightgcn: 16, sasrec: 24}   # configs trained together
+grid_order: [sasrec, lightgcn, twotower, mf, svd]

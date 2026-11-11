@@ -1,0 +1,27 @@
+2026-11-10 07:19:07,843 === phase tune start models=['twotower'] datasets=['syn_niche'] workers=1
+2026-11-10 07:19:15,535 tune syn_niche twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 1024, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.001, 'temperature': 0.05, 'epochs': 40, 'patience': 5, 'eval_every': 1} -> ndcg 0.7407474449136926 epoch 5 (6.1s)
+2026-11-10 07:19:19,785 tune syn_niche twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 1024, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.001, 'temperature': 0.1, 'epochs': 40, 'patience': 5, 'eval_every': 1} -> ndcg 0.7391984830043551 epoch 6 (4.23s)
+2026-11-10 07:19:23,782 tune syn_niche twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 1024, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.001, 'temperature': 0.2, 'epochs': 40, 'patience': 5, 'eval_every': 1} -> ndcg 0.727107407957717 epoch 6 (3.98s)
+2026-11-10 07:19:26,882 tune syn_niche twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 1024, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.005, 'temperature': 0.05, 'epochs': 40, 'patience': 5, 'eval_every': 1} -> ndcg 0.7338039661872887 epoch 3 (3.08s)
+2026-11-10 07:19:28,490 tune syn_niche twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 1024, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.005, 'temperature': 0.1, 'epochs': 40, 'patience': 5, 'eval_every': 1} -> ndcg 0.7243411873474521 epoch 2 (1.59s)
+2026-11-10 07:19:30,175 tune syn_niche twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 1024, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.005, 'temperature': 0.2, 'epochs': 40, 'patience': 5, 'eval_every': 1} -> ndcg 0.7171427739151047 epoch 2 (1.67s)
+2026-11-10 07:19:30,631 tuned syn_niche: {"twotower": {"dim": 64, "hidden": 128, "dropout": 0.1, "batch_size": 1024, "reg": 1e-06, "logq": false, "use_uid": false, "lr": 0.001, "temperature": 0.05, "epochs": 5, "_val_ndcg@20": 0.7407474449136926, "_val_recall@20": 0.9587947793796419}}
+2026-11-10 07:19:30,631 === phase tune done in 23s
+2026-11-10 07:19:30,631 === phase sanity start models=['twotower'] datasets=['syn_niche'] workers=1
+2026-11-10 07:19:35,491 sanity syn_niche twotower s0 ndcg@20=0.7407 recall@20=0.9588
+2026-11-10 07:19:36,565 sanity syn_niche twotower s1 ndcg@20=0.7493 recall@20=0.9576
+2026-11-10 07:19:37,699 sanity syn_niche twotower s2 ndcg@20=0.7447 recall@20=0.9681
+2026-11-10 07:19:37,740 sanity syn_niche pop s0 ndcg@20=0.1946 recall@20=0.3135
+2026-11-10 07:19:37,785 sanity syn_niche pop s1 ndcg@20=0.1858 recall@20=0.3133
+2026-11-10 07:19:37,829 sanity syn_niche pop s2 ndcg@20=0.1878 recall@20=0.2976
+2026-11-10 07:19:38,305 === phase sanity done in 8s
+2026-11-10 07:19:38,305 === phase noise start models=['twotower'] datasets=['syn_niche'] workers=1
+2026-11-10 07:19:45,237 noise syn_niche twotower s0 |d norm_maj|=0.0086 changed=0.493
+2026-11-10 07:19:48,259 noise syn_niche twotower s1 |d norm_maj|=0.0104 changed=0.416
+2026-11-10 07:19:51,456 noise syn_niche twotower s2 |d norm_maj|=0.0025 changed=0.483
+2026-11-10 07:19:51,917 === phase noise done in 14s
+2026-11-10 07:19:51,918 === phase grid start models=['twotower'] datasets=['syn_niche'] workers=1
+2026-11-10 07:26:47,443 grid group syn_niche|twotower|s0 +180 runs in 413.9s
+2026-11-10 07:33:21,865 grid group syn_niche|twotower|s1 +180 runs in 394.4s
+2026-11-10 07:40:41,479 grid group syn_niche|twotower|s2 +180 runs in 439.5s
+2026-11-10 07:40:41,930 === phase grid done in 1250s
