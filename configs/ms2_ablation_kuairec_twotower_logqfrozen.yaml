@@ -1,0 +1,44 @@
+# Ablation (11-11): two-tower with logQ computed from HONEST events only (collective events excluded
+# from the popularity used by the correction). Isolates the mechanism "fake events make i* hot ->
+# its logQ correction grows -> non-monotone response", without breaking the model: the logQ-off
+# ablation (results/ms2_ablation_kuairec_twotower_nologq) does not train on KuaiRec (val NDCG@20
+# 0.019 vs 0.139 with logQ). Honest training is identical to the main two-tower; tuned params
+# copied from results/ms2/kuairec/tuned.json; grid phase only; per-run dumps.
+out: results/ms2_ablation_kuairec_twotower_logqfrozen
+seeds: [0, 1, 2]
+workers: 1
+threads_per_worker: 4
+gpu_mem_fraction_total: 0.25    # runs next to the main KuaiRec LightGCN grid (0.45)
+throttle_s: 0.0
+duty: 0.35
+
+datasets:
+  kuairec:
+    type: kuairec
+    path: data/kuairec
+    pos_threshold: 2.0         # big-matrix impression is an interaction if watch_ratio >= 2
+    cap: 2.0                   # true preference = clip(watch_ratio, 0, 2) / 2 on the small matrix
+    reveal_frac: 0.2           # add 20% of each eval user's small-matrix positives (never a target video) to
+    reveal_seed: 0             # training; without it eval users had no eval-video history at all (11-10)
+    sanity_last: true          # sanity also reports temporal leave-last-out metrics for every model
+    welfare_topk: 10           # welfare = true-utility DCG@10 / ideal, seen items excluded
+    n_clusters: 8              # k-means on users' category mix (composition rules)
+    targets:
+      n: 3
+      pop_quantile: 0.25       # target video in the bottom quartile of training popularity
+      group_quantile: 0.01     # target group = small-matrix users who truly rank it in their top 1%
+      group_size: [15, 45]
+      seed: 0
+
+models:
+  twotower:
+    base: {dim: 64, hidden: 128, dropout: 0.1, batch_size: 2048, reg: 0.000001, logq: true, logq_exclude_fake: true, use_uid: false}
+
+grid:
+  compositions: [random, stratified, concentrated, heavy, light]
+  alphas: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0]
+  n_fake: [1, 3, 5, 10]
+  position: random
+  batch_K: {mf: 16, lightgcn: 8, sasrec: 12}
+  dump_topk: 50                # per-run npz: top-50 unseen lists, target ranks/scores, per-user utility (later metrics)
+grid_order: [twotower]

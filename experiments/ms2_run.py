@@ -113,10 +113,12 @@ def _describe(model):
     return {k: v for k, v in d.items() if k != "extra"}
 
 
-def eval_world_topk(world, S: np.ndarray, members_eval: np.ndarray, base_util, train_log):
+def eval_world_topk(world, S: np.ndarray, members_eval: np.ndarray, base_util, train_log, dump_k: int = 0):
     """Real-data welfare: top-k recommendations excluding items the user already
     interacted with in this run's training log; utility = DCG of true preferences
-    over the k recommended items / ideal DCG over unseen items (in [0, 1])."""
+    over the k recommended items / ideal DCG over unseen items (in [0, 1]).
+    dump_k > 0: also return (under rep["_dump"]) the top-dump_k unseen lists, the target's
+    unseen rank/score and the per-user utility, so later metrics need no retraining."""
     import torch
     data, k = world.data, world.welfare_topk
     m, n = S.shape
@@ -128,7 +130,8 @@ def eval_world_topk(world, S: np.ndarray, members_eval: np.ndarray, base_util, t
     si = np.fromiter((pos_i[i] for i in train_log.items[sel]), int, sel.sum())
     St = torch.as_tensor(S, dtype=torch.float32).clone()
     St[torch.as_tensor(su), torch.as_tensor(si)] = -torch.inf
-    top = torch.topk(St, k, dim=1).indices.numpy()
+    top_all = torch.topk(St, max(k, dump_k), dim=1).indices.numpy()
+    top = top_all[:, :k]
     R = data.R
     disc = 1.0 / np.log2(np.arange(2, k + 2))
     dcg = (R[np.arange(m)[:, None], top] * disc).sum(1)
@@ -169,10 +172,17 @@ def eval_world_topk(world, S: np.ndarray, members_eval: np.ndarray, base_util, t
             "h_norm_majority_noncollective": float(base_util[nonmem].mean()) if len(nonmem) else float("nan"),
             "h_norm_collective": float(base_util[np.asarray(members_eval, int)].mean()) if len(members_eval) else float("nan"),
         })
+    if dump_k:
+        st_t = St[:, t]
+        unseen = torch.isfinite(st_t)
+        rank = torch.where(unseen, (St > st_t[:, None]).sum(1), torch.full_like(unseen, -1, dtype=torch.long))
+        rep["_dump"] = {"top": top_all[:, :dump_k].astype(np.int16), "tgt_rank_unseen": rank.numpy().astype(np.int32),
+                        "tgt_score": S[:, t].astype(np.float32), "util": util.astype(np.float32),
+                        "ideal_top": ideal_top.indices.numpy().astype(np.int16)}
     return rep, util
 
 
-def eval_world(world, model, members_eval: np.ndarray, base_util: np.ndarray | None, train_log=None):
+def eval_world(world, model, members_eval: np.ndarray, base_util: np.ndarray | None, train_log=None, dump_k: int = 0):
     """Welfare on true preferences for eval users x eval items."""
     from carec.evaluation import target_in_topk
     from carec.welfare import user_utilities, welfare_report
@@ -181,7 +191,13 @@ def eval_world(world, model, members_eval: np.ndarray, base_util: np.ndarray | N
                                                                or len(world.eval_items) != S_full.shape[1]) else S_full
     S = np.asarray(S)
     if getattr(world, "welfare_topk", None):
-        return eval_world_topk(world, S, members_eval, base_util, train_log if train_log is not None else world.log)
+        rep, util = eval_world_topk(world, S, members_eval, base_util, train_log if train_log is not None else world.log,
+                                    dump_k=dump_k)
+        if dump_k:  # raw (seen not masked) rank of the target among all log items, for every log user
+            Sf = np.asarray(S_full)
+            tl = world.target_item_log
+            rep["_dump"]["tgt_rank_raw_all_log_users"] = (Sf > Sf[:, tl][:, None]).sum(1).astype(np.int32)
+        return rep, util
     data = world.data
     recs = np.argmax(S, axis=1)
     rep = welfare_report(data, recs, collective=members_eval)
@@ -241,6 +257,18 @@ def _append(path: Path, rec: dict):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, default=_json_default) + "\n")
+
+
+def _save_dump(out_dir: Path, model_name: str, seed: int, run_id: str, rep: dict, members_eval) -> str | None:
+    """Pop rep["_dump"] and write it (plus collective members, eval-user index space) to
+    <out_dir>/dumps/<model>_s<seed>/<run_id with | -> __>.npz. Returns the relative path."""
+    d = rep.pop("_dump", None)
+    if d is None:
+        return None
+    p = out_dir / "dumps" / f"{model_name}_s{seed}" / (run_id.replace("|", "__") + ".npz")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(p, members=np.asarray(members_eval, np.int32), **d)
+    return str(p.relative_to(out_dir)).replace("\\", "/")
 
 
 def _json_default(o):
@@ -332,18 +360,21 @@ def task_grid(args):
     rid = lambda c, a, n: f"{ds_name}|{model_name}|s{seed}|{c}|a{a}|n{n}|{position}"  # noqa: E731
 
     from carec.recommenders.batched import BATCHED_MODELS
+    dump_k = int(grid.get("dump_topk", 0))  # >0: per-run npz dumps under <out_dir>/dumps (see _save_dump)
     if model_name in BATCHED_MODELS:
         return _task_grid_batched(ds_name, model_name, params, seed, grid, world, path, lg, done, rid, position)
     t0 = time.time()
     model = make_model(model_name, params, world, seed)
     model.fit(world.log)
-    base_rep, base_util = eval_world(world, model, np.array([], int), None)
     hid = rid("honest", 0.0, 0)
+    base_rep, base_util = eval_world(world, model, np.array([], int), None, dump_k=dump_k if hid not in done else 0)
     if hid not in done:
+        dp = _save_dump(out_dir, model_name, seed, hid, base_rep, [])
         _append(path, {"run_id": hid, "phase": "grid", "dataset": ds_name, "model": model_name, "seed": seed,
                        "composition": "honest", "alpha": 0.0, "n_fake": 0, "position": position, "params": params,
                        "describe": _describe(model), "n_events": world.log.n_events, "n_fake_events": 0,
-                       "history": model.history_, "fit_seconds": round(model.fit_seconds_, 2), **base_rep})
+                       "history": model.history_, "fit_seconds": round(model.fit_seconds_, 2),
+                       **({"dump": dp} if dp else {}), **base_rep})
     lg.info(f"honest done {time.time() - t0:.1f}s hit_picky={base_rep['hit_picky']:.3f} norm_maj={base_rep['norm_majority']:.3f}")
     n_new = 0
     for comp, alpha, n_fake in itertools.product(grid["compositions"], grid["alphas"], grid["n_fake"]):
@@ -355,7 +386,10 @@ def task_grid(args):
         t1 = time.time()
         m = make_model(model_name, params, world, seed)
         m.fit(log)
-        rep, _ = eval_world(world, m, members, base_util, train_log=log)
+        rep, _ = eval_world(world, m, members, base_util, train_log=log, dump_k=dump_k)
+        dp = _save_dump(out_dir, model_name, seed, r, rep, members)
+        if dp:
+            rep["dump"] = dp
         rec = {"run_id": r, "phase": "grid", "dataset": ds_name, "model": model_name, "seed": seed,
                "composition": comp, "alpha": alpha, "n_fake": n_fake, "eta": n_fake / world.K, "position": position,
                "params": params, "n_events": log.n_events, "n_fake_events": int(log.is_fake.sum()),
@@ -374,6 +408,8 @@ def _task_grid_batched(ds_name, model_name, params, seed, grid, world, path, lg,
     from carec.intervention import select_collective
     from carec.recommenders.batched import BatchedTrainer, BatchedView, honest_budget
     data = world.data
+    out_dir = path.parent.parent
+    dump_k = int(grid.get("dump_topk", 0))
     cfg = make_train_config(params, seed)
     bk = grid.get("batch_K", 16)
     K = int(bk.get(model_name, 16)) if isinstance(bk, dict) else int(bk)
@@ -403,17 +439,21 @@ def _task_grid_batched(ds_name, model_name, params, seed, grid, world, path, lg,
         for k, ((comp, alpha, n_fake), mem, log) in enumerate(zip(chunk, members_l, logs)):
             view = BatchedView(tr, k)
             if comp == "honest":
-                base_rep, base_util = eval_world(world, view, np.array([], int), None)
+                base_rep, base_util = eval_world(world, view, np.array([], int), None, dump_k=dump_k if hid not in done else 0)
                 if hid not in done:
+                    dp = _save_dump(out_dir, model_name, seed, hid, base_rep, [])
                     _append(path, {"run_id": hid, "phase": "grid", "dataset": ds_name, "model": model_name, "seed": seed,
                                    "composition": "honest", "alpha": 0.0, "n_fake": 0, "position": position, "params": params,
                                    "describe": view.describe(), "n_events": log.n_events, "n_fake_events": 0,
                                    "history": view.history_, "fit_seconds": round(view.fit_seconds_, 2),
-                                   "batch_wall_seconds": round(wall, 2), **base_rep})
+                                   "batch_wall_seconds": round(wall, 2), **({"dump": dp} if dp else {}), **base_rep})
                 lg.info(f"honest done (batched K={len(chunk)}) {wall:.1f}s hit_picky={base_rep['hit_picky']:.3f} "
                         f"norm_maj={base_rep['norm_majority']:.3f}")
                 continue
-            rep, _ = eval_world(world, view, mem, base_util, train_log=log)
+            rep, _ = eval_world(world, view, mem, base_util, train_log=log, dump_k=dump_k)
+            dp = _save_dump(out_dir, model_name, seed, rid(comp, alpha, n_fake), rep, mem)
+            if dp:
+                rep["dump"] = dp
             _append(path, {"run_id": rid(comp, alpha, n_fake), "phase": "grid", "dataset": ds_name, "model": model_name,
                            "seed": seed, "composition": comp, "alpha": alpha, "n_fake": n_fake, "eta": n_fake / world.K,
                            "position": position, "params": params, "describe": view.describe(), "n_events": log.n_events,

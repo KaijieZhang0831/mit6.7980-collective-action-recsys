@@ -4,6 +4,61 @@
 
 ```json
 {
+ "kuairec": {
+  "svd": {
+   "svd_rank": 16,
+   "_val_ndcg@20": 0.1289036349818713,
+   "_val_recall@20": 0.1314264231526592
+  },
+  "mf": {
+   "dim": 64,
+   "batch_size": 8192,
+   "lr": 0.005,
+   "reg": 0.01,
+   "epochs": 50,
+   "_val_ndcg@20": 0.10899267562664418,
+   "_val_recall@20": 0.11709584939789067
+  },
+  "lightgcn": {
+   "dim": 64,
+   "n_layers": 3,
+   "batch_size": 8192,
+   "lr": 0.005,
+   "reg": 0.001,
+   "epochs": 125,
+   "_val_ndcg@20": 0.12905226175907183,
+   "_val_recall@20": 0.13302391230872132
+  },
+  "twotower": {
+   "dim": 64,
+   "hidden": 128,
+   "dropout": 0.1,
+   "batch_size": 2048,
+   "reg": 1e-06,
+   "logq": true,
+   "use_uid": false,
+   "lr": 0.005,
+   "temperature": 0.1,
+   "epochs": 6,
+   "_val_ndcg@20": 0.13938393242073874,
+   "_val_recall@20": 0.1427016969581287
+  },
+  "sasrec": {
+   "dim": 64,
+   "maxlen": 50,
+   "n_blocks": 2,
+   "n_heads": 1,
+   "batch_size": 6400,
+   "reg": 0.0,
+   "sas_windows": "all",
+   "val_split": "last",
+   "lr": 0.001,
+   "dropout": 0.5,
+   "epochs": 76,
+   "_val_ndcg@20": 0.1739136360271362,
+   "_val_recall@20": 0.3248780487804878
+  }
+ },
  "syn_block": {
   "svd": {
    "tau_scale": 1.0,
@@ -171,31 +226,42 @@
 
 ## Accuracy sanity check (held-out 20%, 3 seeds)
 
-| dataset     | model    |   recall20 |   recall20_sd |   ndcg20 |   ndcg20_sd |   n_seeds |
-|:------------|:---------|-----------:|--------------:|---------:|------------:|----------:|
-| syn_block   | lightgcn |     0.9992 |        0.0006 |   0.8238 |      0.0013 |         3 |
-| syn_block   | mf       |     0.997  |        0.0022 |   0.8138 |      0.0019 |         3 |
-| syn_block   | pop      |     0.3084 |        0.0095 |   0.1897 |      0.0036 |         3 |
-| syn_block   | sasrec   |     0.9998 |        0.0001 |   0.8248 |      0.0007 |         3 |
-| syn_block   | svd      |     0.925  |        0.0027 |   0.7749 |      0.0041 |         3 |
-| syn_block   | twotower |     0.9919 |        0.0031 |   0.818  |      0.0022 |         3 |
-| syn_niche   | lightgcn |     0.998  |        0.0003 |   0.8208 |      0.0026 |         3 |
-| syn_niche   | mf       |     0.9964 |        0.0017 |   0.8095 |      0.0009 |         3 |
-| syn_niche   | pop      |     0.3081 |        0.0091 |   0.1894 |      0.0046 |         3 |
-| syn_niche   | sasrec   |     0.9987 |        0.0002 |   0.8234 |      0.0011 |         3 |
-| syn_niche   | svd      |     0.9245 |        0.0021 |   0.7728 |      0.0034 |         3 |
-| syn_niche   | twotower |     0.9897 |        0.0033 |   0.8155 |      0.0015 |         3 |
-| syn_overlap | lightgcn |     0.7944 |        0.0024 |   0.6883 |      0.0018 |         3 |
-| syn_overlap | mf       |     0.7928 |        0.0015 |   0.681  |      0.0033 |         3 |
-| syn_overlap | pop      |     0.2564 |        0.0111 |   0.1706 |      0.0058 |         3 |
-| syn_overlap | sasrec   |     0.8012 |        0.001  |   0.7001 |      0.0032 |         3 |
-| syn_overlap | svd      |     0.7695 |        0.0016 |   0.6841 |      0.0021 |         3 |
-| syn_overlap | twotower |     0.7859 |        0.0018 |   0.6923 |      0.0022 |         3 |
+| dataset     | model    |   recall20 |   recall20_sd |   ndcg20 |   ndcg20_sd |   n_seeds |   last_recall20 |   last_ndcg20 |
+|:------------|:---------|-----------:|--------------:|---------:|------------:|----------:|----------------:|--------------:|
+| kuairec     | lightgcn |     0.1317 |        0.0012 |   0.128  |      0.0009 |         3 |          0.0755 |        0.0277 |
+| kuairec     | mf       |     0.1154 |        0.0017 |   0.1085 |      0.0021 |         3 |          0.0508 |        0.0168 |
+| kuairec     | pop      |     0.0852 |        0.0011 |   0.0773 |      0.0009 |         3 |          0.0619 |        0.0169 |
+| kuairec     | sasrec   |     0.029  |        0.001  |   0.033  |      0.0009 |         3 |          0.3196 |        0.1654 |
+| kuairec     | svd      |     0.1313 |        0.0002 |   0.1285 |      0.0004 |         3 |          0.0733 |        0.0299 |
+| kuairec     | twotower |     0.1419 |        0.0008 |   0.1385 |      0.001  |         3 |          0.0678 |        0.0282 |
+| syn_block   | lightgcn |     0.9992 |        0.0006 |   0.8238 |      0.0013 |         3 |        nan      |      nan      |
+| syn_block   | mf       |     0.997  |        0.0022 |   0.8138 |      0.0019 |         3 |        nan      |      nan      |
+| syn_block   | pop      |     0.3084 |        0.0095 |   0.1897 |      0.0036 |         3 |        nan      |      nan      |
+| syn_block   | sasrec   |     0.9998 |        0.0001 |   0.8248 |      0.0007 |         3 |        nan      |      nan      |
+| syn_block   | svd      |     0.925  |        0.0027 |   0.7749 |      0.0041 |         3 |        nan      |      nan      |
+| syn_block   | twotower |     0.9919 |        0.0031 |   0.818  |      0.0022 |         3 |        nan      |      nan      |
+| syn_niche   | lightgcn |     0.998  |        0.0003 |   0.8208 |      0.0026 |         3 |        nan      |      nan      |
+| syn_niche   | mf       |     0.9964 |        0.0017 |   0.8095 |      0.0009 |         3 |        nan      |      nan      |
+| syn_niche   | pop      |     0.3081 |        0.0091 |   0.1894 |      0.0046 |         3 |        nan      |      nan      |
+| syn_niche   | sasrec   |     0.9987 |        0.0002 |   0.8234 |      0.0011 |         3 |        nan      |      nan      |
+| syn_niche   | svd      |     0.9245 |        0.0021 |   0.7728 |      0.0034 |         3 |        nan      |      nan      |
+| syn_niche   | twotower |     0.9897 |        0.0033 |   0.8155 |      0.0015 |         3 |        nan      |      nan      |
+| syn_overlap | lightgcn |     0.7944 |        0.0024 |   0.6883 |      0.0018 |         3 |        nan      |      nan      |
+| syn_overlap | mf       |     0.7928 |        0.0015 |   0.681  |      0.0033 |         3 |        nan      |      nan      |
+| syn_overlap | pop      |     0.2564 |        0.0111 |   0.1706 |      0.0058 |         3 |        nan      |      nan      |
+| syn_overlap | sasrec   |     0.8012 |        0.001  |   0.7001 |      0.0032 |         3 |        nan      |      nan      |
+| syn_overlap | svd      |     0.7695 |        0.0016 |   0.6841 |      0.0021 |         3 |        nan      |      nan      |
+| syn_overlap | twotower |     0.7859 |        0.0018 |   0.6923 |      0.0022 |         3 |        nan      |      nan      |
 
 ## Run-to-run noise floor (|Δ norm majority| between two training seeds)
 
 | dataset     | model    |   floor_max |   floor_mean |   frac_changed |
 |:------------|:---------|------------:|-------------:|---------------:|
+| kuairec     | lightgcn |      0.0015 |       0.001  |         0.7907 |
+| kuairec     | mf       |      0.0129 |       0.0052 |         0.9965 |
+| kuairec     | sasrec   |      0.0328 |       0.0247 |         1      |
+| kuairec     | svd      |      0      |       0      |         0      |
+| kuairec     | twotower |      0.0057 |       0.0035 |         0.9799 |
 | syn_block   | lightgcn |      0.005  |       0.0029 |         0.1427 |
 | syn_block   | mf       |      0.0143 |       0.0081 |         0.3257 |
 | syn_block   | sasrec   |      0.1495 |       0.0797 |         0.3619 |
@@ -216,6 +282,11 @@
 
 | dataset     | model    |   hit_picky |   tgt10_picky |   norm_picky |   hit_majority |   norm_majority |   n |
 |:------------|:---------|------------:|--------------:|-------------:|---------------:|----------------:|----:|
+| kuairec     | lightgcn |       0.092 |         0     |        0.76  |          0.231 |           0.86  |   3 |
+| kuairec     | mf       |       0.068 |         0     |        0.723 |          0.173 |           0.839 |   3 |
+| kuairec     | sasrec   |       0     |         0     |        0.577 |          0.022 |           0.662 |   3 |
+| kuairec     | svd      |       0.023 |         0     |        0.714 |          0.149 |           0.824 |   3 |
+| kuairec     | twotower |       0.092 |         0     |        0.769 |          0.181 |           0.857 |   3 |
 | syn_block   | lightgcn |       0.989 |         0.989 |        0.989 |          0.824 |           0.939 |   3 |
 | syn_block   | mf       |       0.989 |         0.989 |        0.989 |          0.724 |           0.897 |   3 |
 | syn_block   | sasrec   |       0.989 |         0.989 |        0.989 |          0.792 |           0.92  |   3 |
@@ -232,10 +303,35 @@
 | syn_overlap | svd      |       0.4   |         0.422 |        0.4   |          0.998 |           0.999 |   3 |
 | syn_overlap | twotower |       0.667 |         1     |        0.667 |          0.472 |           0.79  |   3 |
 
-## Grid: 8100 collective runs
+## Grid: 10800 collective runs
 
 | dataset     | model    | composition   |   min_alpha_success(any n) |   success_rate |   net_rate |   pareto_rate |
 |:------------|:---------|:--------------|---------------------------:|---------------:|-----------:|--------------:|
+| kuairec     | lightgcn | concentrated  |                       0.1  |          0.213 |      0.093 |         0     |
+| kuairec     | lightgcn | heavy         |                       0.1  |          0.306 |      0.093 |         0     |
+| kuairec     | lightgcn | light         |                     nan    |          0     |      0.093 |         0     |
+| kuairec     | lightgcn | random        |                     nan    |          0     |      0.093 |         0     |
+| kuairec     | lightgcn | stratified    |                     nan    |          0     |      0.093 |         0     |
+| kuairec     | mf       | concentrated  |                       0.1  |          0.093 |      0.093 |         0     |
+| kuairec     | mf       | heavy         |                       0.1  |          0.222 |      0.102 |         0     |
+| kuairec     | mf       | light         |                     nan    |          0     |      0.083 |         0     |
+| kuairec     | mf       | random        |                     nan    |          0     |      0.074 |         0     |
+| kuairec     | mf       | stratified    |                     nan    |          0     |      0.074 |         0     |
+| kuairec     | sasrec   | concentrated  |                       0.2  |          0.037 |      0.222 |         0     |
+| kuairec     | sasrec   | heavy         |                       0.5  |          0.019 |      0.231 |         0     |
+| kuairec     | sasrec   | light         |                     nan    |          0     |      0.185 |         0     |
+| kuairec     | sasrec   | random        |                       0.75 |          0.009 |      0.222 |         0     |
+| kuairec     | sasrec   | stratified    |                       0.75 |          0.009 |      0.204 |         0     |
+| kuairec     | svd      | concentrated  |                       0.3  |          0.074 |      0.102 |         0     |
+| kuairec     | svd      | heavy         |                       0.1  |          0.102 |      0.083 |         0     |
+| kuairec     | svd      | light         |                     nan    |          0     |      0.074 |         0     |
+| kuairec     | svd      | random        |                       0.75 |          0.009 |      0.065 |         0     |
+| kuairec     | svd      | stratified    |                     nan    |          0     |      0.065 |         0     |
+| kuairec     | twotower | concentrated  |                       0.01 |          0.12  |      0.056 |         0     |
+| kuairec     | twotower | heavy         |                       0.01 |          0.148 |      0.056 |         0     |
+| kuairec     | twotower | light         |                     nan    |          0     |      0.019 |         0     |
+| kuairec     | twotower | random        |                       0.05 |          0.019 |      0.028 |         0     |
+| kuairec     | twotower | stratified    |                       0.3  |          0.009 |      0.037 |         0     |
 | syn_block   | lightgcn | concentrated  |                     nan    |          0     |      0     |         0     |
 | syn_block   | lightgcn | heavy         |                     nan    |          0     |      0     |         0     |
 | syn_block   | lightgcn | light         |                     nan    |          0     |      0     |         0     |

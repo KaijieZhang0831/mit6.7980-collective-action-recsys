@@ -1,0 +1,27 @@
+2026-11-11 18:57:01,133 === phase tune start models=['twotower'] datasets=['kuairec'] workers=1
+2026-11-11 18:57:28,867 tune kuairec twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 2048, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.001, 'temperature': 0.05, 'epochs': 30, 'patience': 4, 'eval_every': 1} -> ndcg 0.016286618621420945 epoch 1 (25.72s)
+2026-11-11 18:57:50,310 tune kuairec twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 2048, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.001, 'temperature': 0.1, 'epochs': 30, 'patience': 4, 'eval_every': 1} -> ndcg 0.018509072124516492 epoch 1 (21.28s)
+2026-11-11 18:58:11,455 tune kuairec twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 2048, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.001, 'temperature': 0.2, 'epochs': 30, 'patience': 4, 'eval_every': 1} -> ndcg 0.017164490015305605 epoch 1 (20.98s)
+2026-11-11 18:58:32,054 tune kuairec twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 2048, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.005, 'temperature': 0.05, 'epochs': 30, 'patience': 4, 'eval_every': 1} -> ndcg 0.013583629029748752 epoch 1 (20.44s)
+2026-11-11 18:58:53,891 tune kuairec twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 2048, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.005, 'temperature': 0.1, 'epochs': 30, 'patience': 4, 'eval_every': 1} -> ndcg 0.014277761329794436 epoch 1 (21.64s)
+2026-11-11 18:59:13,580 tune kuairec twotower {'dim': 64, 'hidden': 128, 'dropout': 0.1, 'batch_size': 2048, 'reg': 1e-06, 'logq': False, 'use_uid': False, 'lr': 0.005, 'temperature': 0.2, 'epochs': 30, 'patience': 4, 'eval_every': 1} -> ndcg 0.01103524518917303 epoch 1 (19.52s)
+2026-11-11 18:59:14,349 tuned kuairec: {"twotower": {"dim": 64, "hidden": 128, "dropout": 0.1, "batch_size": 2048, "reg": 1e-06, "logq": false, "use_uid": false, "lr": 0.001, "temperature": 0.1, "epochs": 1, "_val_ndcg@20": 0.018509072124516492, "_val_recall@20": 0.02152905003038995}}
+2026-11-11 18:59:14,349 === phase tune done in 133s
+2026-11-11 18:59:14,349 === phase sanity start models=['twotower'] datasets=['kuairec'] workers=1
+2026-11-11 18:59:29,553 sanity kuairec twotower s0 ndcg@20=0.0185 recall@20=0.0215
+2026-11-11 18:59:39,447 sanity kuairec twotower s1 ndcg@20=0.0206 recall@20=0.0238
+2026-11-11 18:59:48,991 sanity kuairec twotower s2 ndcg@20=0.0210 recall@20=0.0240
+2026-11-11 18:59:50,058 sanity kuairec pop s0 ndcg@20=0.0782 recall@20=0.0863
+2026-11-11 18:59:51,151 sanity kuairec pop s1 ndcg@20=0.0765 recall@20=0.0842
+2026-11-11 18:59:52,205 sanity kuairec pop s2 ndcg@20=0.0771 recall@20=0.0850
+2026-11-11 18:59:52,840 === phase sanity done in 38s
+2026-11-11 18:59:52,840 === phase noise start models=['twotower'] datasets=['kuairec'] workers=1
+2026-11-11 19:00:06,801 noise kuairec twotower s0 |d norm_maj|=0.0025 changed=0.998
+2026-11-11 19:00:16,542 noise kuairec twotower s1 |d norm_maj|=0.0090 changed=0.996
+2026-11-11 19:00:26,178 noise kuairec twotower s2 |d norm_maj|=0.0529 changed=1.000
+2026-11-11 19:00:26,755 === phase noise done in 34s
+2026-11-11 19:00:26,755 === phase grid start models=['twotower'] datasets=['kuairec'] workers=1
+2026-11-11 19:15:14,342 grid group kuairec|twotower|s0 +180 runs in 885.7s
+2026-11-11 19:29:58,870 grid group kuairec|twotower|s1 +180 runs in 884.3s
+2026-11-11 19:46:05,543 grid group kuairec|twotower|s2 +180 runs in 966.4s
+2026-11-11 19:46:06,496 === phase grid done in 2740s

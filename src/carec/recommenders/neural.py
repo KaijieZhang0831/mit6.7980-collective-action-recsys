@@ -34,6 +34,8 @@ class TrainConfig:
     n_layers: int = 3            # LightGCN
     temperature: float = 0.05    # two-tower
     logq: bool = True            # two-tower logQ correction
+    logq_exclude_fake: bool = False  # two-tower: logQ popularity from honest events only (collective events
+                                     # don't change the correction; ablation 11-11)
     use_uid: bool = False        # two-tower: add a user-id embedding to the user tower (memorizes; off = YouTube-DNN style)
     hidden: int = 128            # two-tower MLP hidden
     maxlen: int = 50             # SASRec
@@ -284,7 +286,8 @@ class TwoTower(TorchRecommender):
         self.h_idx = torch.as_tensor(self.hist.indices, dtype=torch.long, device=self.dev)
         self.h_off = torch.as_tensor(self.hist.indptr[:-1], dtype=torch.long, device=self.dev)
         self.h_len = torch.as_tensor(np.diff(self.hist.indptr), dtype=torch.float32, device=self.dev)
-        pop = np.bincount(log.items, minlength=log.n_items).astype(np.float64)
+        pop_items = log.items[~log.is_fake] if self.cfg.logq_exclude_fake else log.items
+        pop = np.bincount(pop_items, minlength=log.n_items).astype(np.float64)
         self.logq = torch.as_tensor(np.log(np.maximum(pop / pop.sum(), 1e-12)), dtype=torch.float32, device=self.dev)
         if self.item_feats is not None:
             flat = np.concatenate([np.asarray(f, dtype=np.int64) for f in self.item_feats])
