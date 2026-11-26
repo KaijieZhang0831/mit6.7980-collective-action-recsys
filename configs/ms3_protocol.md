@@ -37,3 +37,6 @@ No significance claim from searching for a winning seed or high alpha.
 TIGER: bounded feasibility work; proceed to prefix spillovers only after legitimate
 content-derived IDs and held-out quality beat popularity on the same split.
 If not viable, document the failed gate and retain four core models.
+
+Participant tie-breaking and random insertion seed equal the fixed target/world seed,
+held constant across the five independent training seeds. It is recorded separately.

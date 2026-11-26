@@ -85,7 +85,26 @@ for key,values in sorted(contrasts.items()):
     cs.append(dict(dataset=key[0],model=key[1],target_seed=key[2],alpha=key[3],
                    contrast=key[4],metric=key[5],n_seeds=len(x),mean=mean,
                    ci95=[mean-hw,mean+hw] if hw is not None else None))
-report=dict(expected=len(manifest()),completed=len(manifest())-len(missing),missing=missing,
+# Descriptive between-seed variation in honest fits; pairs are not independent samples.
+noise=[]
+from itertools import combinations
+honest_groups=defaultdict(list)
+for task in manifest():
+    if task["condition"]=="honest" and (OUT/"runs"/(task["id"]+".npz")).exists():
+        honest_groups[(task["dataset"],task["model"],task["target_seed"])].append(task)
+for key,tasks in sorted(honest_groups.items()):
+    pairs=[]
+    for left,right in combinations(tasks,2):
+        with np.load(OUT/"runs"/(left["id"]+".npz")) as z:
+            lu=z["utility"];picky=z["picky_users"]
+        with np.load(OUT/"runs"/(right["id"]+".npz")) as z:ru=z["utility"]
+        pairs.append(dict(seed_left=left["train_seed"],seed_right=right["train_seed"],
+                          mean_abs_individual_welfare=float(np.abs(lu-ru).mean()),
+                          abs_total_welfare_difference=float(abs(lu.sum()-ru.sum())),
+                          abs_target_group_mean_difference=float(abs(lu[picky].mean()-ru[picky].mean()))))
+    noise.append(dict(dataset=key[0],model=key[1],target_seed=key[2],n_seeds=len(tasks),pairs=pairs,
+                      note="Descriptive dependent seed pairs, not ten independent replicates."))
+report=dict(honest_training_variation=noise,expected=len(manifest()),completed=len(manifest())-len(missing),missing=missing,
             complete=not missing,individual_rows=rows,summary=summary,paired_contrasts=cs,
             caution="Five training seeds per fixed target; target generalization is not established by these CIs.")
 atomic_json(OUT/"summary.json",report)

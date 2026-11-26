@@ -99,7 +99,8 @@ def target_sets(w):
 def make_condition(w,t):
     if t["condition"]=="honest":
         return w.log,np.array([],int),[int(w.data.target_item)],{"event_budget":0}
-    members=select_collective(w.data,t["alpha"],"heavy",t["train_seed"])
+    intervention_seed=t["target_seed"]
+    members=select_collective(w.data,t["alpha"],"heavy",intervention_seed)
     assert not np.intersect1d(members,w.data.picky_users).size
     if t["condition"].startswith("position_"):
         pos=t["condition"].split("_",1)[1]
@@ -109,7 +110,7 @@ def make_condition(w,t):
         arm=t["condition"].split("_",1)[1]
         targets=sets[arm];peritem=6//len(targets);total=6;pos="random"
     lg=add_collective_events(w.log,w.eval_users[members],w.eval_items[targets],
-                             peritem,t["train_seed"],pos)
+                             peritem,intervention_seed,pos)
     n=w.log.n_events
     assert lg.n_events-n==len(members)*total
     assert np.array_equal(lg.users[:n],w.log.users)
@@ -117,7 +118,7 @@ def make_condition(w,t):
     assert np.array_equal(lg.times[:n],w.log.times)
     assert np.all(lg.is_fake[n:])
     assert np.all(np.bincount(lg.users[n:],minlength=lg.n_users)[w.eval_users[members]]==total)
-    return lg,members,targets,dict(extra,position=pos,n_fake_per_item=peritem,
+    return lg,members,targets,dict(extra,intervention_seed=intervention_seed,position=pos,n_fake_per_item=peritem,
                      total_per_member=total,event_budget=lg.n_events-n,
                      target_eval_indices=targets,target_log_indices=w.eval_items[targets].tolist())
 
@@ -244,6 +245,10 @@ def validate():
                                   (["multi_single","multi_related3","multi_matched3"] if ds=="kuairec" else [])):
                     lg,mem,targets,extra=make_condition(w,dict(base,alpha=a,condition=condition))
                     assert extra["event_budget"]==len(mem)*extra["total_per_member"]
+                    other,other_mem,_,_=make_condition(w,dict(base,train_seed=4,alpha=a,condition=condition))
+                    assert np.array_equal(mem,other_mem)
+                    assert np.array_equal(lg.users,other.users) and np.array_equal(lg.items,other.items)
+                    assert np.array_equal(lg.times,other.times)
                     count+=1
     atomic_json(OUT/"validation.json",dict(passed=True,cases=count,source_hash=source_hash(),
                                          tasks=len(manifest()),time=time.time()))
