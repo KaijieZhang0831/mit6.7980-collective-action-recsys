@@ -5,6 +5,13 @@ a collective of majority users uprating a niche item can improve minority welfar
 under a truncated-SVD recommender — carry over to modern recommenders (MF, two-tower,
 LightGCN, SASRec, TIGER-style generative), and how might a platform respond?
 
+## MS3 complete → MS4 handoff
+
+Four core models: **615/615** MS3 fits and **20/20** quality checks complete.
+[Start MS4 here](MS4_HANDOFF.md): reusable interfaces, fixed-budget/evaluation protocol,
+environment and data setup. MS4 does not require MS3 weights or completed TIGER experiments.
+This code-only update preserves large artifacts on FASRC.
+
 ## Setup
 
 ```bash
