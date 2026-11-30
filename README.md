@@ -12,6 +12,16 @@ Four core models: **615/615** MS3 fits and **20/20** quality checks complete.
 environment and data setup. MS4 does not require MS3 weights or completed TIGER experiments.
 [MS3 tables and figures](results/ms3/README.md) are included; large artifacts remain on FASRC.
 
+## MS4: strategic platform (check-in Dec 1)
+
+- **Theory (CPU, ~20 s):** `python experiments/ms4_theory.py` → `results/ms4_theory/` (summary, figure).
+  In the truncated-SVD model, a larger threshold τ (stronger regularization) shrinks Cor. 3.1's feasible
+  collective sizes; the simulated minimum α for Pareto success rises from 2% to 16% on `clean` data.
+- **Experiment (GPU):** `configs/ms4_defense.yaml` = 4 models × 3 `reg` levels × {honest, α=1%, α=5%} × 5 seeds
+  = 180 fits on KuaiRec target 0. On a rented GPU: `bash examples/ms4_rented_gpu.sh 4` (setup, data,
+  smoke test, background run); progress/ETA: `python experiments/ms4_run.py --status --procs 4`.
+  Copy `results/ms4/ms4_v1` home before releasing the machine.
+
 ## Setup
 
 ```bash

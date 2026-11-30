@@ -1,0 +1,27 @@
+# MS4 strategic platform (check-in Dec 1): defense grid x collective strategy, KuaiRec.
+#
+# Platform defense d = L2 / weight-decay strength `reg` (level 1 = tuned MS2 value;
+# SASRec's tuned value is 0, so its levels only go up). Collective strategies:
+# honest (no action), alpha = 1% or 5% of majority users (MS3 "heavy" members),
+# each adding 6 events on the target video at random positions (MS3 condition
+# `multi_single`, defined for all four models). Every (model, d, seed) trains its own
+# honest baseline; gains are always vs. the honest model under the same d.
+# Training budget = honest-log budget (same for every d and strategy).
+# Payoffs (collective lambda, platform objective / accuracy weight) are computed
+# afterwards from saved outputs; they need no extra training.
+
+run_id: ms4_v1
+target_seed: 0                  # fixed a priori (not chosen from MS3 results)
+train_seeds: [0, 1, 2, 3, 4]    # tasks are ordered so seeds 0-2 finish first
+models: [mf, twotower, lightgcn, sasrec]
+alphas: [0.01, 0.05]
+ms3_condition: multi_single
+defense:                        # reg values for levels 0, 1, 2
+  mf:       [0.001, 0.01, 0.1]
+  twotower: [1.0e-7, 1.0e-6, 1.0e-5]
+  lightgcn: [0.0001, 0.001, 0.01]
+  sasrec:   [0.0, 1.0e-5, 1.0e-4]
+default_level: {mf: 1, twotower: 1, lightgcn: 1, sasrec: 0}
+duty: 0.0                       # 0 on a dedicated GPU; 0.35 reproduces MS3's shared-GPU throttle
+dump_k: 20                      # saved top-k list per eval user (honest seen mask)
+heldout_k: 20                   # platform-observable accuracy on unrevealed small-matrix positives
