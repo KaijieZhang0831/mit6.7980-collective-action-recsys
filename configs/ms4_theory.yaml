@@ -1,0 +1,20 @@
+# MS4 theory (check-in Dec 1): how the learner's regularization changes the
+# collective size needed to succeed, in the paper's linear model (truncated SVD).
+#
+# Regularization strength = the singular-value threshold tau, placed at a
+# geometric position in the honest gap (sigma_1(R_min), sigma_kmaj(R_maj)):
+# 0 -> lower end, 1 -> upper end. Dataset definition reused from configs/ms1.yaml.
+#
+# Design (simplified, 2026-11-29): hard-threshold SVD only; Pareto success only;
+# `clean` block data only; stratified composition; eta capped at kappa (max true
+# rating, the precondition of Cor. 3.1).
+
+datasets_from: configs/ms1.yaml
+dataset: clean
+seeds: [0, 1, 2, 3, 4]
+composition: stratified
+resource_fraction: 0.5
+
+tau_positions: {start: 0.05, stop: 0.95, num: 10}
+alphas: {start: 0.02, stop: 1.0, num: 50}
+n_eta: 40                       # eta grid = kappa * (1..n_eta) / n_eta
