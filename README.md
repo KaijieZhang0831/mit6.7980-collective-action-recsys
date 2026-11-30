@@ -21,6 +21,12 @@ environment and data setup. MS4 does not require MS3 weights or completed TIGER 
   = 180 fits on KuaiRec target 0. On a rented GPU: `bash examples/ms4_rented_gpu.sh 4` (setup, data,
   smoke test, background run); progress/ETA: `python experiments/ms4_run.py --status --procs 4`.
   Copy `results/ms4/ms4_v1` home before releasing the machine.
+- **Results (180/180 fits, H100, 2026-11-30):** `python experiments/ms4_analyze.py --run results/ms4/ms4_v1`
+  → [`results/ms4/ms4_v1/analysis/summary.md`](results/ms4/ms4_v1/analysis/summary.md). No intervention is a
+  strict Pareto improvement (0/120). Only TwoTower shows a clear target-group gain (+0.03–0.05 nDCG@10 at α=5%),
+  paid for by participants (≈ −0.10). Strong `reg` removes the effect only for LightGCN, where reg=0.01 is also the
+  welfare- and accuracy-best setting. The tested TwoTower `reg` range barely changes the model, so its defense
+  test is uninformative. Per-user `.npz` outputs are gitignored and stay local.
 
 ## Setup
 
