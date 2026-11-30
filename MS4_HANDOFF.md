@@ -11,7 +11,7 @@ MS4 can proceed with the four core models. Existing MS3 checkpoints and TIGER ar
 - Each condition trains with K=1. Target/world seeds are separate from training seeds; membership and insertion randomness remain fixed across training repeats. Interventions use the honest training-update budget.
 - Primary welfare fixes the honest candidate mask and ideal DCG. Run-specific seen masks are secondary.
 - Frozen training-source fingerprint: `a9d85c89642203e3da09424e82172f51ff10d7244186c3eb48112ccd2f7ef58e`.
-- Results, per-user outputs, checkpoints, and logs remain on FASRC. They are not included in this code-only handoff.
+- Aggregate tables and figures are available in [results/ms3](results/ms3/README.md). Per-user outputs, checkpoints, raw run records, and logs remain on FASRC.
 
 TIGER has a lightweight baseline and diagnostic audit, but no prefix intervention experiment. The original 0.10 quality gate was uncalibrated. On the same checkpoint, beam-40 NDCG@20 was 0.01138, exact catalog scoring was 0.02790, and user-balanced popularity was 0.01920. This single-seed diagnostic establishes neither method failure nor stable personalization. Other models use different evaluation splits, so their absolute scores are not directly comparable. The original stopping label in `experiments/ms3_tiger_pilot.py` is a historical pilot decision, not a final scientific conclusion. The proposal permits proceeding with the four core models.
 

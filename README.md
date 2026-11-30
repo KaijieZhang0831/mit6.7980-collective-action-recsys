@@ -10,7 +10,7 @@ LightGCN, SASRec, TIGER-style generative), and how might a platform respond?
 Four core models: **615/615** MS3 fits and **20/20** quality checks complete.
 [Start MS4 here](MS4_HANDOFF.md): reusable interfaces, fixed-budget/evaluation protocol,
 environment and data setup. MS4 does not require MS3 weights or completed TIGER experiments.
-This code-only update preserves large artifacts on FASRC.
+[MS3 tables and figures](results/ms3/README.md) are included; large artifacts remain on FASRC.
 
 ## Setup
 
