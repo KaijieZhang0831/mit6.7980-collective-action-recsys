@@ -1,0 +1,232 @@
+% MIT 6.7980 final report — skeleton
+% Workshop-paper style (NeurIPS-like single column). Replace the geometry/font block
+% below with \usepackage{neurips_2024} if the course hands out the official style file.
+%
+% Conventions used in this skeleton:
+%   \todo{...}     red text: a number, sentence or figure still to be filled in
+%   \src{...}      grey monospace: where in results/ the number or figure comes from
+%   % OWNER: name  who drafts this section (see report/README.md)
+%
+% Build:  tectonic main.tex   (or pdflatex + bibtex twice)
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage[obeyspaces,spaces]{url}
+
+\graphicspath{{../results/}{figures/}}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\DeclareUrlCommand\srcurl{\urlstyle{tt}}
+\newcommand{\src}[1]{\textcolor{gray}{\footnotesize\srcurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+\title{When Can Users Work Together to Steer a Recommender?\\
+\large Altruistic collective action in modern recommender systems}
+
+\author{Kaijie Zhang \and Yikai Zhang \and Chris Chen \and Steven Ge\\
+\normalsize MIT 6.7980, Fall 2026}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------
+\begin{abstract}
+% OWNER: Steven (last; written after the body is stable)
+\todo{150--200 words. One sentence each: the paper's result (collective uprating is a Pareto improvement under truncated SVD); our three questions (modern architectures, self-interested users, a reacting platform); the simulator and data; the four findings (architecture and composition decide success and no strategy is Pareto; participation is strictly dominated; an accuracy-maximizing platform neutralizes the collective as a by-product; generative retrieval makes members pivotal but keeps the barrier); one sentence on what this means for algorithmic collective action.}
+\end{abstract}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+% OWNER: Steven
+\todo{Motivation in plain words: recommenders learn from the majority; a small taste group's signal is smoothed away; the item it loves never reaches it. Cite the low-rank/popularity-bias literature.}
+
+\todo{The starting point: \citet{fedorova2025collective} show that under truncated SVD a small collective of mainstream users who deliberately uprate a niche item can lift it over the model's spectral threshold, and give sufficient conditions (their Cor.~3.1) and an algorithm for the uprating strength under which the niche group gains and nobody loses.}
+
+\todo{Three gaps, one sentence each: (i) the proof lives in truncated SVD, which no platform deploys; (ii) members are assumed to act, but each member's own recommendations get worse, so joining is a decision; (iii) the platform is passive, but it chooses the recommender and its regularization and can anticipate the collective.}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A simulator with known true preferences (synthetic taste-block worlds and KuaiRec's fully observed block) that reproduces the paper and swaps in five recommenders. \src{results/ms1, results/ms2}
+  \item \todo{Architecture dependence and its mechanism (loss-level popularity correction); composition, allocation and timing of the collective's interactions.} \src{results/ms2_ablation_*, results/ms3}
+  \item \todo{A Stackelberg participation game: joining is strictly dominated, the unique Nash equilibrium is non-participation, coordination (correlated equilibrium, no-regret learning) cannot fix it, transfers can.} \src{results/final_participation_game}
+  \item \todo{The platform's reply: in the linear model a stricter threshold monotonically raises the needed collective size; on KuaiRec the accuracy-maximizing regularization is also the Stackelberg choice and neutralizes the collective for three of four models.} \src{results/ms4_theory, results/final_defense}
+  \item \todo{Generative retrieval (TIGER) turns the collective's effect into a threshold public good.} \src{results/final_tiger}
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Related work}
+% OWNER: Steven (Kaijie adds the recommender-systems paragraph)
+\paragraph{Algorithmic collective action.} \todo{\citet{hardt2023algorithmic} (collectives acting on a learner through their data); \citet{fedorova2025collective} (our starting point); any follow-ups on collective action in recommendation or ranking.}
+\paragraph{Shilling and data-poisoning attacks on recommenders.} \todo{One paragraph: same mechanism, opposite intent; what we borrow (fake-interaction injection) and what differs (welfare of every group, altruistic objective).}
+\paragraph{Popularity bias and minority users in recommendation.} \todo{Low-rank models and niche users; logQ correction in sampled softmax \citep{yi2019sampling}; the ``cold item'' literature.}
+\paragraph{Game-theoretic models of platforms and users.} \todo{Stackelberg/strategic classification; public-goods and participation games; price of anarchy; correlated equilibrium \citep{aumann1974subjectivity}; regret matching \citep{hart2000simple}. Point at where each concept is used in Sections~\ref{sec:model} and \ref{sec:participation}.}
+
+% ---------------------------------------------------------------------------
+\section{Model}
+\label{sec:model}
+% OWNER: Chris drafts 3.1--3.3 (platform side and equilibrium concepts); Kaijie drafts 3.4 (payoffs from the simulator)
+
+\subsection{Setting}
+\todo{Users $U$, items $I$, true preference matrix $R^*$ (known to the analyst, never to the platform), observed log $\tilde R$, recommender $f_\theta$ trained on $\tilde R$, top-$k$ list per user. A niche item $i^*$ and its target group $T \subset U$. Mainstream users $M = U \setminus T$.}
+
+\subsection{Players, information, actions}
+\begin{itemize}
+  \item \textbf{Platform (leader).} Commits first to the recommender class and a defense parameter (L2 strength $\rho$, or a per-video repeat cap). Observes only $\tilde R$ and held-out accuracy. Payoff: \todo{$u_P = W - w\max(0, A_{\mathrm{ref}} - A)$, define $W$ (mean true-preference nDCG@10) and $A$ (held-out nDCG@20).} \src{experiments/ms4_analyze.py, experiments/final_defense_game.py}
+  \item \textbf{Mainstream users (followers).} Each $u \in M$ decides whether to join the collective. A member spends $n_{\mathrm{fake}}$ interactions on $i^*$ (6 in the final experiments; 1--10 in the sweeps). The collective's composition (random, stratified, concentrated, heavy, light), budget allocation (single vs. three items) and position in the history (start, random, end) are strategy variables. \src{src/carec/intervention.py, src/carec/interactions.py}
+  \item \textbf{Niche group (beneficiary).} Does nothing. $B(k)$ = its total welfare gain when $k$ members join: a public good.
+\end{itemize}
+
+\subsection{Payoffs and equilibrium concepts}
+\todo{Write out
+$u_u(\text{join}) = c - e + \lambda B(k{+}1)$, $u_u(\text{stay out}) = n + \lambda B(k)$,
+with $c$, $n$ the member's / non-member's own recommendation change, $e$ the effort of joining, $\lambda \ge 0$ altruism. Define the team threshold $\lambda_{\mathrm{team}}$ and the individual threshold $\lambda_{\mathrm{ind}}$ exactly as in \texttt{experiments/final\_participation\_game.py}. State the solution concepts used: Stackelberg (platform anticipates the collective's best reply on the grid), Nash in the participation game, correlated equilibrium, coarse correlated equilibrium under regret matching, price of anarchy.}
+
+\todo{One paragraph tying each concept to the course: leader--follower commitment, learner's best response, public goods and free-riding, correlation devices, no-regret dynamics.}
+
+\subsection{Welfare and success criteria}
+\begin{definition}[Success] The niche item enters the top-10 of at least \todo{half / a stated share} of the target group. \src{eval_world in experiments/ms2_run.py}
+\end{definition}
+\begin{definition}[Pareto improvement] Success, and no group of users (target group, honest majority, participants) has lower mean true-preference welfare than under honest behaviour. \todo{State the seed-level test used in MS3/MS4 (fixed honest seen-mask, ideal-DCG denominator).} \src{experiments/ms3_suite.py}
+\end{definition}
+
+% ---------------------------------------------------------------------------
+\section{Experimental setup}
+% OWNER: Kaijie
+\subsection{Data}
+\todo{Synthetic worlds: \texttt{syn\_block} (paper-like clean blocks), \texttt{syn\_overlap}, \texttt{syn\_niche} (niche users also watch mainstream content). Generation in \texttt{src/carec/data/synthetic.py}; true preferences are generated.} \\
+\todo{KuaiRec \citep{gao2022kuairec}: training log 7,176 users $\times$ 10,728 videos ($\approx$1\% observed); fully observed block 1,411 $\times$ 3,327 used as true preferences (watch-ratio proxy, threshold \todo{pos\_threshold 2, cap 2, reveal\_frac 0.2} from \texttt{configs/ms2\_kuairec.yaml}). Three niche target videos \src{ids 5686 / 641 / 10003}.}
+
+\subsection{Recommenders}
+\todo{Table: truncated SVD (rank 16 on KuaiRec), MF-BPR \citep{rendle2009bpr}, two-tower with sampled softmax and logQ correction \citep{yi2019sampling}, LightGCN \citep{he2020lightgcn}, SASRec \citep{kang2018self}, TIGER \citep{rajput2023recommender}. Tuned hyper-parameters and validation nDCG@20 from \texttt{results/ms2/summary.md}; TIGER quality from \srcurl{results/final_tiger/quality_steps30000.json}.}
+
+\subsection{Protocol and statistics}
+\todo{One retraining per condition; paired honest baseline under the same seed; 5 training seeds (MS3/MS4/final), 3 seeds or 3 targets in the MS2 grid; means with 95\% Student-$t$ intervals or $\pm1$ s.e.\ (say which, per table). State that comparisons are not multiplicity-adjusted and that intervals describe training randomness for a fixed target, not generalization over targets.} \src{results/ms3/README.md}
+
+% ---------------------------------------------------------------------------
+\section{Results}
+
+\subsection{The simulator reproduces the paper}
+% OWNER: Kaijie
+\todo{Toy matrix: $\eta^* = 0.886$, window $(0.772, 1)$, welfare and rank checks. Clean synthetic worlds: theory window inside the empirical window, 5/5 seeds. Goodreads: reconstructed matrix and replication numbers.} \src{results/ms1/summary.md, results/ms1_goodreads/summary.md}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{ms1/figures/fig_success_window_vs_alpha.png}
+  \caption{\todo{Share of the uprating grid giving a Pareto success vs.\ collective fraction, on the paper's toy matrix and three synthetic worlds.}}
+\end{figure}
+
+\subsection{Which recommenders a collective can move}
+\label{sec:arch}
+% OWNER: Kaijie
+\todo{Required collective size per architecture on synthetic data and KuaiRec. Two-tower moves at $\approx$1\%; MF and LightGCN need $\approx$20\% to reach half the niche group; truncated SVD barely moves on KuaiRec; SASRec needs the most.} \src{results/ms2/summary.md, results/ms2/tables/}\\
+\todo{Figure: the slide-5 figure (\texttt{fig2\_success\_vs\_size}) is not in the repository yet; ask Kaijie to add the script and PNG under \texttt{report/figures/}.}
+
+\paragraph{Mechanism.} \todo{logQ ablation: turning the popularity correction off shrinks the effect, freezing it removes it. On the paper's clean block worlds the learned models already serve the niche group (nothing to fix); suppression appears once niche users also watch mainstream content.} \src{results/ms2_ablation_kuairec_twotower_nologq, results/ms2_ablation_twotower_nologq, results/ms2_kuairec_twotower_logq_compare}
+
+\subsection{Collective strategy: composition, allocation, timing}
+% OWNER: Calvin (Yikai)
+\todo{Composition: only heavy and taste-concentrated collectives meet the strict criterion; relate to training weight and embedding proximity.} \src{results/ms2_kuairec_overlap/summary.md}\\
+\todo{Allocation: six interactions on one item vs.\ split over three; lift on the target falls to about a third for MF and LightGCN; related items do not make up the loss.} \src{results/ms3/figures/multi_item_alpha05.png, results/ms3/exports/paired_contrasts.csv}\\
+\todo{Timing (SASRec): only end-of-history interactions move the model; start and random have no or negative effect; wide intervals.} \src{results/ms3/figures/position_*.png}\\
+\todo{Prefix-neighbourhood strategy for TIGER/semantic IDs: no difference between prefix3 and matched3 (negative result; one sentence or appendix).} \src{results/final_prefix/analysis/summary.md}
+
+\subsection{Externalities: exposure is not welfare}
+% OWNER: Calvin (Yikai) with Kaijie's final_defense numbers
+\todo{No strict Pareto improvement in 540 (MS3) + 120 (MS4) + \todo{N} (final) interventions. Fans' welfare moves little because the item displaces something else in the top-10. Bystanders are shown the item too (MF, LightGCN) and lose up to \todo{12\%}. Who pays depends on the re-recommendation protocol: under ``shown'' members pay, under ``hidden'' bystanders do; the break-even re-show rate is about \todo{12\%}.} \src{results/final_participation_game/fig_who_pays.png, results/final_defense/final_defense_v1/game/summary.md}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{final_participation_game/fig_who_pays.png}
+  \caption{\todo{Welfare change of members and non-members vs.\ collective size, synthetic and KuaiRec.}}
+\end{figure}
+
+\subsection{The participation game}
+\label{sec:participation}
+% OWNER: Kaijie (numbers) + Chris (equilibrium analysis)
+\todo{Marginal member raises $B$ by 0.0026 under MF at 10\%, so joining needs $\lambda > 380e$; the majority as a team needs $\lambda > 0.19e$; the ratio $\approx$2{,}000 equals the number of users. Joining is strictly dominated; unique Nash equilibrium is non-participation; price of anarchy equals the full effect. Reconcile the $B$ definition with Section~\ref{sec:tiger} (welfare-based vs.\ reach-based thresholds give 380e vs.\ 38e).} \src{results/final_participation_game/summary.md, equilibria.csv, price_of_anarchy.csv}\\
+\todo{Correlated equilibrium: a strictly dominated action has zero probability in every CE, so an organizer's signal alone cannot induce participation. Mechanism design: a transfer $r$ makes joining individually rational when $r + \lambda\cdot 0.0026 > e$. No-regret learning: regret matching converges to coarse correlated equilibria with vanishing participation.} \src{experiments/final_participation_game.py}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{final_defense/final_defense_v1/game/fig_game.png}
+  \caption{\todo{Left: change in own recommendations for members and non-members at a 10\% collective. Right: altruism needed by one user alone vs.\ by the majority as a team.}}
+\end{figure}
+
+\subsection{The platform's reply}
+% OWNER: Chris (theory) + Kaijie (final_defense experiment)
+\begin{proposition}[Monotonicity in the threshold]
+\todo{State: Cor.~3.1 of \citet{fedorova2025collective} requires $\tau^2 < g(c,\eta)$ with $g$ independent of $\tau$; hence the feasible $(c,\eta)$ set is nested-decreasing in $\tau$, the minimum collective size the sufficient condition needs is non-decreasing, and the window closes at $\bar\tau^2 = \sup g$.} \src{results/ms4_theory/summary.md, src/carec/theory.py}
+\end{proposition}
+\todo{Simulation on the clean world: minimum Pareto-successful $\alpha$ rises from 2\% to 16\% across the $\tau$ grid; theory window nested in 45/45 adjacent pairs; the condition is sufficient only.}
+\begin{figure}[h]\centering
+  \includegraphics[width=0.7\linewidth]{ms4_theory/figures/fig_tau_alpha.png}
+  \caption{\todo{Sufficient window and simulated minimum collective size vs.\ $\tau$.}}
+\end{figure}
+\todo{KuaiRec defense sweep (1,500 fits): three L2 levels and two repeat caps, collectives up to 20\%. The strongest L2 is the most accurate setting for all four models and drives MF and LightGCN to zero reach; a repeat filter stops SASRec; two-tower survives (Section~\ref{sec:arch}). The Stackelberg choice coincides with the accuracy-maximizing choice.} \src{results/final_defense/final_defense_v1/analysis/summary.md, game/stackelberg.csv}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{final_defense/final_defense_v1/analysis/fig_filter_exposure.png}
+  \caption{\todo{Change in the target group's exposure vs.\ collective size under no filter and two repeat caps, four models.}}
+\end{figure}
+
+\subsection{Generative retrieval induces a threshold public good}
+\label{sec:tiger}
+% OWNER: Kaijie
+\todo{TIGER's log-probability for the target rises smoothly with collective size, but reach stays at zero up to 10\% and climbs to about 30\% at 20\%. Participation condition $\lambda\,\Delta B > e$ with $B$ = niche users reached: MF marginal member $\lambda > 38e$; TIGER on the steepest part $\lambda > 9e$; averaged over 10--20\% $\lambda > 19e$. Each member is more pivotal; the barrier is lower but not gone.} \src{results/final_tiger/analysis/summary.md, effects.csv, spillover.csv}\\
+\todo{Figure: the slide-13 figure is not in the repository; use \texttt{final\_tiger/analysis/fig\_prefix\_spillover.png} or ask Kaijie for the reach/log-prob figure.}
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+% OWNER: Steven
+\todo{What the four findings mean together: the paper's mechanism is real but conditional on the architecture; the binding constraint is inside the collective, not at the platform; an accuracy-seeking platform is already defended; threshold-shaped recommenders change who is pivotal.}
+\todo{Course tie-ins in one paragraph each: Stackelberg leader--follower; algorithmic collective action and the learner's best response; public goods, free-riding and the price of anarchy; correlated equilibrium and mechanism design; no-regret learning.}
+
+\subsection{Limitations}
+\begin{itemize}
+  \item Single offline retraining; deployed platforms retrain continuously and the feedback loop could help or hurt the collective.
+  \item Each model is treated as the whole recommender; deployed systems chain retrieval, ranking and re-ranking, so a collective must pass every stage.
+  \item Equilibria are computed on a grid of collective sizes; effort $e$, altruism $\lambda$ and re-show rates are not measured, so we compare thresholds rather than predict participation.
+  \item KuaiRec's fully observed block is a proxy for true preferences; three target videos; the two-tower regularization range in MS4 was too narrow to be informative; comparisons are not multiplicity-adjusted.
+  \item \todo{TIGER: smaller grid (3 targets $\times$ 3 seeds, $\alpha \le 20\%$), 30k training steps; prefix experiment is a negative result.}
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+% OWNER: Steven
+\todo{Three sentences mirroring slide 14.}
+
+% ---------------------------------------------------------------------------
+\section*{Contributions}
+% OWNER: everyone edits their own line; Steven assembles
+\begin{itemize}
+  \item \textbf{Kaijie Zhang}: \todo{MS1 reproduction (theory, algorithm, Goodreads); MS2 architecture sweep and logQ ablation; final participation-game, defense, TIGER and prefix experiments; figures for slides 5, 8, 9, 12, 13.}
+  \item \textbf{Yikai Zhang}: \todo{MS3 protocol: seed-controlled position and fixed-budget multi-item experiments, quality checks, exports; TIGER feasibility pilot; MS4 handoff.}
+  \item \textbf{Chris Chen}: \todo{MS4 theory (monotonicity in $\tau$) and the first defense experiment and Stackelberg analysis; GPU infrastructure.}
+  \item \textbf{Steven Ge}: \todo{Presentation deck and talk; report structure, introduction, model section, discussion; integration and editing.}
+\end{itemize}
+
+\section*{AI usage statement}
+% OWNER: everyone adds what they used; Steven assembles. The course asks for an extensive statement.
+\todo{For each member and each phase, say which AI tools were used and for what: code generation or debugging (which scripts), experiment design, figure scripts, slide drafting (the deck skeleton and speaker notes were drafted with Claude Code and then edited by the team), report drafting (this skeleton was generated with Claude Code from the repository's results files), literature search, proofreading. State what was checked by hand (every number in the paper traces to a file under \texttt{results/}) and what was not. Name the tools and versions.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ---------------------------------------------------------------------------
+\appendix
+\section{Full result tables}
+\todo{MS2 success grid; MS3 summary and paired contrasts; MS4 gains by defense level and Stackelberg table; final defense effects and best responses; participation-game $\lambda$ thresholds per model and $\alpha$; TIGER effects and spillover.} \src{results/*/summary.md, exports/*.csv}
+\section{Protocols and hyper-parameters}
+\todo{Copy the protocol records: \texttt{configs/ms2\_*.yaml}, \texttt{configs/ms3\_protocol.md}, \texttt{configs/ms4\_defense.yaml}, \texttt{configs/final\_defense.yaml}; tuned hyper-parameters from \texttt{results/ms2/summary.md}.}
+\section{Additional figures}
+\todo{MS2 composition curves; MS3 position and multi-item figures at both participation rates; MS4 target gain by defense level; prefix-strategy figure.}
+
+\end{document}
