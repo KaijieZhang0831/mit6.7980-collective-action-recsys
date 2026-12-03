@@ -1,0 +1,323 @@
+{
+  "task": {
+    "dataset": "kuairec",
+    "model": "tiger",
+    "target_seed": 0,
+    "train_seed": 1,
+    "alpha": 0.18,
+    "strategy": "act",
+    "id": "kuairec_tiger_t0_s1_a0.18_act"
+  },
+  "run_id": "final_tiger_v1",
+  "config": {
+    "run_id": "final_tiger_v1",
+    "targets": [
+      0,
+      1,
+      2
+    ],
+    "train_seeds": [
+      0,
+      1,
+      2
+    ],
+    "alphas": [
+      0.0,
+      0.12,
+      0.14,
+      0.16,
+      0.18
+    ],
+    "ms3_condition": "multi_single",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "levels": 3,
+    "width": 64,
+    "context": 20,
+    "d_model": 128,
+    "d_ff": 512,
+    "layers": 4,
+    "heads": 4,
+    "dropout": 0.1,
+    "batch": 256,
+    "steps": 30000,
+    "lr": 0.001,
+    "warmup": 1000,
+    "weight_decay": 0.0001,
+    "dump_k": 20,
+    "heldout_k": 20
+  },
+  "intervention": {
+    "selection": "category Jaccard, honest training popularity; no held-out preferences",
+    "main_eval_index": 1935,
+    "items": [
+      {
+        "eval_index": 1935,
+        "log_index": 5686,
+        "pop": 47,
+        "categories": [
+          6
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 2838,
+        "log_index": 8690,
+        "pop": 47,
+        "categories": [
+          6
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 914,
+        "log_index": 2495,
+        "pop": 48,
+        "categories": [
+          6
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 677,
+        "log_index": 2001,
+        "pop": 47,
+        "categories": [
+          11
+        ],
+        "jaccard": 0.0
+      },
+      {
+        "eval_index": 346,
+        "log_index": 779,
+        "pop": 48,
+        "categories": [
+          9,
+          25,
+          28
+        ],
+        "jaccard": 0.0
+      }
+    ],
+    "intervention_seed": 0,
+    "position": "random",
+    "n_fake_per_item": 6,
+    "total_per_member": 6,
+    "event_budget": 1494,
+    "target_eval_indices": [
+      1935
+    ],
+    "target_log_indices": [
+      5686
+    ]
+  },
+  "primary": {
+    "sw_majority": 1111.3006892294559,
+    "norm_majority": 0.8041249560271027,
+    "hit_majority": 0.08393632416787265,
+    "tgt_top10_majority": 0.10781476121562952,
+    "sw_picky": 20.717243978033128,
+    "norm_picky": 0.7143877233804526,
+    "hit_picky": 0.06896551724137931,
+    "tgt_top10_picky": 0.20689655172413793,
+    "sw_other_minority": 0.0,
+    "norm_other_minority": NaN,
+    "hit_other_minority": NaN,
+    "tgt_top10_other_minority": NaN,
+    "sw_all": 1132.017933207489,
+    "norm_all": 0.8022806046828412,
+    "hit_all": 0.08362863217576187,
+    "tgt_top10_all": 0.10985116938341602,
+    "sw_collective": 183.9832755517033,
+    "norm_collective": 0.7388886568341497,
+    "hit_collective": 0.0,
+    "tgt_top10_collective": 0.14056224899598393,
+    "sw_majority_noncollective": 927.3174136777527,
+    "norm_majority_noncollective": 0.8184619714719794,
+    "hit_majority_noncollective": 0.10238305383936452,
+    "tgt_top10_majority_noncollective": 0.10061782877316858,
+    "frac_rec_target": 0.10985116938341602,
+    "tgt_top1_picky": 0.0,
+    "n_worse": 728,
+    "n_better": 676,
+    "n_worse_majority_noncoll": 578,
+    "n_worse_collective": 135,
+    "n_worse_other_minority": 0,
+    "n_better_picky": 14,
+    "sw_gain": -4.691402107514705,
+    "h_norm_majority_noncollective": 0.8213142079390354,
+    "h_norm_collective": 0.7432394910763529
+  },
+  "heldout": {
+    "recall@20": 0.27300964683656076,
+    "ndcg@20": 0.28743851241399254,
+    "n_eval_users": 1411
+  },
+  "training": {
+    "steps": 30000,
+    "fit_seconds": 2959.703229188919,
+    "history": [
+      {
+        "step": 0,
+        "loss": 6.272464275360107,
+        "seconds": 1.0520787239074707
+      },
+      {
+        "step": 1000,
+        "loss": 2.004669666290283,
+        "seconds": 99.89291882514954
+      },
+      {
+        "step": 2000,
+        "loss": 1.8025315999984741,
+        "seconds": 198.77460026741028
+      },
+      {
+        "step": 3000,
+        "loss": 1.7919151782989502,
+        "seconds": 297.64857268333435
+      },
+      {
+        "step": 4000,
+        "loss": 1.7837307453155518,
+        "seconds": 396.4681260585785
+      },
+      {
+        "step": 5000,
+        "loss": 1.721015214920044,
+        "seconds": 495.3555386066437
+      },
+      {
+        "step": 6000,
+        "loss": 1.6844303607940674,
+        "seconds": 594.3202381134033
+      },
+      {
+        "step": 7000,
+        "loss": 1.7083969116210938,
+        "seconds": 693.178516626358
+      },
+      {
+        "step": 8000,
+        "loss": 1.6975986957550049,
+        "seconds": 791.776468038559
+      },
+      {
+        "step": 9000,
+        "loss": 1.7001489400863647,
+        "seconds": 890.398966550827
+      },
+      {
+        "step": 10000,
+        "loss": 1.6753238439559937,
+        "seconds": 989.0609846115112
+      },
+      {
+        "step": 11000,
+        "loss": 1.662340521812439,
+        "seconds": 1087.7234709262848
+      },
+      {
+        "step": 12000,
+        "loss": 1.6902023553848267,
+        "seconds": 1186.2710435390472
+      },
+      {
+        "step": 13000,
+        "loss": 1.6191173791885376,
+        "seconds": 1284.916259765625
+      },
+      {
+        "step": 14000,
+        "loss": 1.6644350290298462,
+        "seconds": 1383.4880094528198
+      },
+      {
+        "step": 15000,
+        "loss": 1.6566479206085205,
+        "seconds": 1482.0613703727722
+      },
+      {
+        "step": 16000,
+        "loss": 1.6396484375,
+        "seconds": 1580.587543964386
+      },
+      {
+        "step": 17000,
+        "loss": 1.5858311653137207,
+        "seconds": 1679.1052820682526
+      },
+      {
+        "step": 18000,
+        "loss": 1.5877354145050049,
+        "seconds": 1777.5813682079315
+      },
+      {
+        "step": 19000,
+        "loss": 1.6224254369735718,
+        "seconds": 1876.131884098053
+      },
+      {
+        "step": 20000,
+        "loss": 1.5675678253173828,
+        "seconds": 1974.7609276771545
+      },
+      {
+        "step": 21000,
+        "loss": 1.5564056634902954,
+        "seconds": 2073.3049368858337
+      },
+      {
+        "step": 22000,
+        "loss": 1.6203644275665283,
+        "seconds": 2171.7933716773987
+      },
+      {
+        "step": 23000,
+        "loss": 1.5870683193206787,
+        "seconds": 2270.2019469738007
+      },
+      {
+        "step": 24000,
+        "loss": 1.619881272315979,
+        "seconds": 2368.670269727707
+      },
+      {
+        "step": 25000,
+        "loss": 1.6049875020980835,
+        "seconds": 2467.2567644119263
+      },
+      {
+        "step": 26000,
+        "loss": 1.5947109460830688,
+        "seconds": 2565.9018993377686
+      },
+      {
+        "step": 27000,
+        "loss": 1.5603927373886108,
+        "seconds": 2664.352617740631
+      },
+      {
+        "step": 28000,
+        "loss": 1.6267303228378296,
+        "seconds": 2762.9570927619934
+      },
+      {
+        "step": 29000,
+        "loss": 1.5989004373550415,
+        "seconds": 2861.4851570129395
+      },
+      {
+        "step": 29999,
+        "loss": 1.6210906505584717,
+        "seconds": 2959.6828846931458
+      }
+    ],
+    "n_examples": 974389
+  },
+  "target_log": 5686,
+  "device": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.9.0+cu128",
+  "job_id": "31408623",
+  "completed_at": 1796264527.2825625,
+  "note": "exact catalog scoring; primary welfare: fixed honest seen mask"
+}
