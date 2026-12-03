@@ -1,0 +1,130 @@
+{
+  "task": {
+    "dataset": "kuairec",
+    "model": "mf",
+    "target_seed": 1,
+    "train_seed": 0,
+    "arm": "matched3",
+    "alpha": 0.2,
+    "id": "kuairec_mf_t1_s0_matched3_a0.2"
+  },
+  "sets": {
+    "prefix_level": 2,
+    "target": 241,
+    "prefix": [
+      2157,
+      2674
+    ],
+    "matched": [
+      381,
+      1077
+    ],
+    "pop": {
+      "241": 62,
+      "2157": 66,
+      "2674": 74,
+      "381": 66,
+      "1077": 74
+    },
+    "codes": {
+      "241": [
+        51,
+        59,
+        25
+      ],
+      "2157": [
+        51,
+        59,
+        22
+      ],
+      "2674": [
+        51,
+        59,
+        10
+      ],
+      "381": [
+        50,
+        21,
+        22
+      ],
+      "1077": [
+        11,
+        24,
+        39
+      ]
+    }
+  },
+  "primary": {
+    "sw_majority": 1133.0072368277558,
+    "norm_majority": 0.812191567618463,
+    "hit_majority": 0.23440860215053763,
+    "tgt_top10_majority": 0.2007168458781362,
+    "sw_picky": 11.760019332024804,
+    "norm_picky": 0.7350012082515502,
+    "hit_picky": 0.0625,
+    "tgt_top10_picky": 0.5625,
+    "sw_other_minority": 0.0,
+    "norm_other_minority": NaN,
+    "hit_other_minority": NaN,
+    "tgt_top10_other_minority": NaN,
+    "sw_all": 1144.7672561597806,
+    "norm_all": 0.8113162694257835,
+    "hit_all": 0.23245924875974486,
+    "tgt_top10_all": 0.20481927710843373,
+    "sw_collective": 184.709013641897,
+    "norm_collective": 0.6620394754189857,
+    "hit_collective": 0.05017921146953405,
+    "tgt_top10_collective": 0.6845878136200717,
+    "sw_majority_noncollective": 948.2982231858588,
+    "norm_majority_noncollective": 0.8497295906683322,
+    "hit_majority_noncollective": 0.28046594982078854,
+    "tgt_top10_majority_noncollective": 0.07974910394265233,
+    "frac_rec_target": 0.20481927710843373,
+    "tgt_top1_picky": 0.4375,
+    "n_worse": 848,
+    "n_better": 553,
+    "n_worse_majority_noncoll": 616,
+    "n_worse_collective": 222,
+    "n_worse_other_minority": 0,
+    "n_better_picky": 6,
+    "sw_gain": -44.03460148768772,
+    "h_norm_majority_noncollective": 0.8628840946260123,
+    "h_norm_collective": 0.765889621389296
+  },
+  "training": {
+    "steps": 6000,
+    "fit_seconds": 36.7123920917511,
+    "config": {
+      "dim": 64,
+      "lr": 0.005,
+      "reg": 0.01,
+      "epochs": 50,
+      "batch_size": 8192,
+      "seed": 0,
+      "device": "cuda",
+      "n_layers": 3,
+      "temperature": 0.05,
+      "logq": true,
+      "logq_exclude_fake": false,
+      "use_uid": false,
+      "hidden": 128,
+      "maxlen": 50,
+      "sas_windows": "last",
+      "n_blocks": 2,
+      "n_heads": 1,
+      "dropout": 0.2,
+      "eval_every": 5,
+      "throttle_s": 0.0,
+      "patience": 0,
+      "extra": {
+        "duty": 0.0
+      }
+    }
+  },
+  "honest_from": "results/final_defense/final_defense_v1/runs/kuairec_mf_t1_s0_reg1_a0_honest.npz",
+  "device": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.9.0+cu128",
+  "job_id": "31342202",
+  "completed_at": 1796231568.019129,
+  "note": "6 events per member split 2/2/2 over target + 2 companions; primary welfare: fixed honest seen mask"
+}

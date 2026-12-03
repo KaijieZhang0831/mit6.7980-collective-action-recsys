@@ -1,0 +1,29 @@
+# Final: platform defenses x collective size on KuaiRec (runs on MIT Engaging).
+#
+# Extends MS4 (configs/ms4_defense.yaml) in three ways:
+#   1. a second defense family: an observable repeat-interaction filter. Before training, the
+#      platform keeps at most `cap` events per (user, video), earliest first. It never looks at
+#      the simulator-only is_fake label. Honest KuaiRec events are already capped at 2 per pair
+#      in data preparation, so cap2 only bites on collective events; cap1 also thins honest data.
+#   2. a denser collective-size grid (1%, 5%, 10%, 20% of majority users, heavy members),
+#      so best responses and equilibria are not limited to two sizes;
+#   3. all three target videos (MS4 used target 0 only).
+# Every (target, model, defense, seed) trains its own honest baseline; gains are vs. that baseline.
+# Reg levels reuse the MS4 values; filters use each model's default (tuned) reg level.
+
+run_id: final_defense_v1
+targets: [0, 1, 2]
+train_seeds: [0, 1, 2, 3, 4]
+models: [mf, twotower, lightgcn, sasrec]
+alphas: [0.01, 0.05, 0.10, 0.20]
+ms3_condition: multi_single       # 6 events on the target video per member, random positions
+reg_levels:
+  mf:       [0.001, 0.01, 0.1]
+  twotower: [1.0e-7, 1.0e-6, 1.0e-5]
+  lightgcn: [0.0001, 0.001, 0.01]
+  sasrec:   [0.0, 1.0e-5, 1.0e-4]
+default_level: {mf: 1, twotower: 1, lightgcn: 1, sasrec: 0}
+filters: [cap2, cap1]            # applied at the default reg level
+duty: 0.0
+dump_k: 20
+heldout_k: 20

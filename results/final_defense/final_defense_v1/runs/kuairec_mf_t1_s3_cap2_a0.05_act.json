@@ -1,0 +1,522 @@
+{
+  "task": {
+    "dataset": "kuairec",
+    "model": "mf",
+    "target_seed": 1,
+    "train_seed": 3,
+    "defense": "cap2",
+    "level": 1,
+    "reg": 0.01,
+    "filter": "cap2",
+    "alpha": 0.05,
+    "strategy": "act",
+    "id": "kuairec_mf_t1_s3_cap2_a0.05_act"
+  },
+  "run_id": "final_defense_v1",
+  "source_hash": "a85728e86e801270d037e1ace4abf828fc17645a4c38d8fb1e0446c81dbba8b1",
+  "params": {
+    "dim": 64,
+    "batch_size": 8192,
+    "lr": 0.005,
+    "reg": 0.01,
+    "epochs": 50
+  },
+  "intervention": {
+    "selection": "category Jaccard, honest training popularity; no held-out preferences",
+    "main_eval_index": 241,
+    "items": [
+      {
+        "eval_index": 241,
+        "log_index": 641,
+        "pop": 62,
+        "categories": [
+          28
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 344,
+        "log_index": 777,
+        "pop": 62,
+        "categories": [
+          28
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 1111,
+        "log_index": 3036,
+        "pop": 62,
+        "categories": [
+          28
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 932,
+        "log_index": 2522,
+        "pop": 62,
+        "categories": [
+          7
+        ],
+        "jaccard": 0.0
+      },
+      {
+        "eval_index": 1435,
+        "log_index": 4093,
+        "pop": 62,
+        "categories": [
+          8,
+          26
+        ],
+        "jaccard": 0.0
+      }
+    ],
+    "intervention_seed": 1,
+    "position": "random",
+    "n_fake_per_item": 6,
+    "total_per_member": 6,
+    "event_budget": 420,
+    "target_eval_indices": [
+      241
+    ],
+    "target_log_indices": [
+      641
+    ]
+  },
+  "filter": {
+    "filter": "cap2",
+    "removed": 8859,
+    "removed_fake": 280,
+    "kept_fake": 140
+  },
+  "primary": {
+    "sw_majority": 1165.9319190871056,
+    "norm_majority": 0.8357934903850219,
+    "hit_majority": 0.22365591397849463,
+    "tgt_top10_majority": 0.017204301075268817,
+    "sw_picky": 11.12770935814178,
+    "norm_picky": 0.6954818348838613,
+    "hit_picky": 0.0625,
+    "tgt_top10_picky": 0.0,
+    "sw_other_minority": 0.0,
+    "norm_other_minority": NaN,
+    "hit_other_minority": NaN,
+    "tgt_top10_other_minority": NaN,
+    "sw_all": 1177.0596284452477,
+    "norm_all": 0.8342024297981911,
+    "hit_all": 0.2218284904323175,
+    "tgt_top10_all": 0.01700921332388377,
+    "sw_collective": 52.34251043517018,
+    "norm_collective": 0.7477501490738597,
+    "hit_collective": 0.02857142857142857,
+    "tgt_top10_collective": 0.17142857142857143,
+    "sw_majority_noncollective": 1113.5894086519356,
+    "norm_majority_noncollective": 0.840444836718442,
+    "hit_majority_noncollective": 0.2339622641509434,
+    "tgt_top10_majority_noncollective": 0.009056603773584906,
+    "frac_rec_target": 0.01700921332388377,
+    "tgt_top1_picky": 0.0,
+    "n_worse": 691,
+    "n_better": 711,
+    "n_worse_majority_noncoll": 646,
+    "n_worse_collective": 36,
+    "n_worse_other_minority": 0,
+    "n_better_picky": 7,
+    "sw_gain": -1.652452134320356,
+    "h_norm_majority_noncollective": 0.8414273807170128,
+    "h_norm_collective": 0.7518981983815648
+  },
+  "heldout": {
+    "recall@20": 0.24703743774825043,
+    "ndcg@20": 0.2565812712851141,
+    "n_eval_users": 1411
+  },
+  "training": {
+    "steps": 6000,
+    "fit_seconds": 15.2389497756958,
+    "history": [
+      {
+        "epoch": 1,
+        "loss_per_config": [
+          0.66547
+        ],
+        "sec": 0.27
+      },
+      {
+        "epoch": 2,
+        "loss_per_config": [
+          0.35926
+        ],
+        "sec": 0.53
+      },
+      {
+        "epoch": 3,
+        "loss_per_config": [
+          0.32836
+        ],
+        "sec": 0.79
+      },
+      {
+        "epoch": 4,
+        "loss_per_config": [
+          0.31744
+        ],
+        "sec": 1.05
+      },
+      {
+        "epoch": 5,
+        "loss_per_config": [
+          0.31174
+        ],
+        "sec": 1.31
+      },
+      {
+        "epoch": 6,
+        "loss_per_config": [
+          0.3087
+        ],
+        "sec": 1.57
+      },
+      {
+        "epoch": 7,
+        "loss_per_config": [
+          0.3066
+        ],
+        "sec": 1.83
+      },
+      {
+        "epoch": 8,
+        "loss_per_config": [
+          0.30536
+        ],
+        "sec": 2.09
+      },
+      {
+        "epoch": 9,
+        "loss_per_config": [
+          0.30419
+        ],
+        "sec": 2.35
+      },
+      {
+        "epoch": 10,
+        "loss_per_config": [
+          0.30308
+        ],
+        "sec": 2.61
+      },
+      {
+        "epoch": 11,
+        "loss_per_config": [
+          0.30289
+        ],
+        "sec": 2.87
+      },
+      {
+        "epoch": 12,
+        "loss_per_config": [
+          0.3026
+        ],
+        "sec": 3.13
+      },
+      {
+        "epoch": 13,
+        "loss_per_config": [
+          0.30152
+        ],
+        "sec": 3.4
+      },
+      {
+        "epoch": 14,
+        "loss_per_config": [
+          0.30119
+        ],
+        "sec": 3.65
+      },
+      {
+        "epoch": 15,
+        "loss_per_config": [
+          0.30108
+        ],
+        "sec": 3.84
+      },
+      {
+        "epoch": 16,
+        "loss_per_config": [
+          0.30124
+        ],
+        "sec": 4.02
+      },
+      {
+        "epoch": 17,
+        "loss_per_config": [
+          0.30082
+        ],
+        "sec": 4.2
+      },
+      {
+        "epoch": 18,
+        "loss_per_config": [
+          0.29991
+        ],
+        "sec": 4.39
+      },
+      {
+        "epoch": 19,
+        "loss_per_config": [
+          0.30099
+        ],
+        "sec": 4.72
+      },
+      {
+        "epoch": 20,
+        "loss_per_config": [
+          0.30026
+        ],
+        "sec": 5.06
+      },
+      {
+        "epoch": 21,
+        "loss_per_config": [
+          0.29974
+        ],
+        "sec": 5.4
+      },
+      {
+        "epoch": 22,
+        "loss_per_config": [
+          0.29964
+        ],
+        "sec": 5.74
+      },
+      {
+        "epoch": 23,
+        "loss_per_config": [
+          0.29977
+        ],
+        "sec": 6.08
+      },
+      {
+        "epoch": 24,
+        "loss_per_config": [
+          0.29921
+        ],
+        "sec": 6.42
+      },
+      {
+        "epoch": 25,
+        "loss_per_config": [
+          0.29965
+        ],
+        "sec": 6.76
+      },
+      {
+        "epoch": 26,
+        "loss_per_config": [
+          0.29898
+        ],
+        "sec": 7.1
+      },
+      {
+        "epoch": 27,
+        "loss_per_config": [
+          0.29914
+        ],
+        "sec": 7.44
+      },
+      {
+        "epoch": 28,
+        "loss_per_config": [
+          0.29924
+        ],
+        "sec": 7.77
+      },
+      {
+        "epoch": 29,
+        "loss_per_config": [
+          0.29916
+        ],
+        "sec": 8.11
+      },
+      {
+        "epoch": 30,
+        "loss_per_config": [
+          0.29917
+        ],
+        "sec": 8.45
+      },
+      {
+        "epoch": 31,
+        "loss_per_config": [
+          0.29951
+        ],
+        "sec": 8.79
+      },
+      {
+        "epoch": 32,
+        "loss_per_config": [
+          0.29901
+        ],
+        "sec": 9.13
+      },
+      {
+        "epoch": 33,
+        "loss_per_config": [
+          0.29847
+        ],
+        "sec": 9.47
+      },
+      {
+        "epoch": 34,
+        "loss_per_config": [
+          0.29876
+        ],
+        "sec": 9.82
+      },
+      {
+        "epoch": 35,
+        "loss_per_config": [
+          0.29844
+        ],
+        "sec": 10.16
+      },
+      {
+        "epoch": 36,
+        "loss_per_config": [
+          0.29871
+        ],
+        "sec": 10.5
+      },
+      {
+        "epoch": 37,
+        "loss_per_config": [
+          0.29931
+        ],
+        "sec": 10.83
+      },
+      {
+        "epoch": 38,
+        "loss_per_config": [
+          0.29786
+        ],
+        "sec": 11.17
+      },
+      {
+        "epoch": 39,
+        "loss_per_config": [
+          0.29923
+        ],
+        "sec": 11.51
+      },
+      {
+        "epoch": 40,
+        "loss_per_config": [
+          0.29798
+        ],
+        "sec": 11.85
+      },
+      {
+        "epoch": 41,
+        "loss_per_config": [
+          0.29862
+        ],
+        "sec": 12.19
+      },
+      {
+        "epoch": 42,
+        "loss_per_config": [
+          0.29844
+        ],
+        "sec": 12.53
+      },
+      {
+        "epoch": 43,
+        "loss_per_config": [
+          0.2986
+        ],
+        "sec": 12.87
+      },
+      {
+        "epoch": 44,
+        "loss_per_config": [
+          0.29873
+        ],
+        "sec": 13.21
+      },
+      {
+        "epoch": 45,
+        "loss_per_config": [
+          0.29879
+        ],
+        "sec": 13.54
+      },
+      {
+        "epoch": 46,
+        "loss_per_config": [
+          0.29809
+        ],
+        "sec": 13.88
+      },
+      {
+        "epoch": 47,
+        "loss_per_config": [
+          0.29817
+        ],
+        "sec": 14.22
+      },
+      {
+        "epoch": 48,
+        "loss_per_config": [
+          0.29795
+        ],
+        "sec": 14.56
+      },
+      {
+        "epoch": 49,
+        "loss_per_config": [
+          0.29805
+        ],
+        "sec": 14.9
+      },
+      {
+        "epoch": 50,
+        "loss_per_config": [
+          0.29809
+        ],
+        "sec": 15.24
+      }
+    ],
+    "config": {
+      "dim": 64,
+      "lr": 0.005,
+      "reg": 0.01,
+      "epochs": 50,
+      "batch_size": 8192,
+      "seed": 3,
+      "device": "cuda",
+      "n_layers": 3,
+      "temperature": 0.05,
+      "logq": true,
+      "logq_exclude_fake": false,
+      "use_uid": false,
+      "hidden": 128,
+      "maxlen": 50,
+      "sas_windows": "last",
+      "n_blocks": 2,
+      "n_heads": 1,
+      "dropout": 0.2,
+      "eval_every": 5,
+      "throttle_s": 0.0,
+      "patience": 0,
+      "extra": {
+        "duty": 0.0
+      }
+    }
+  },
+  "device": "NVIDIA L40S",
+  "torch": "2.9.0+cu128",
+  "job_id": "31291028",
+  "completed_at": 1796207210.0483499,
+  "note": "primary welfare: fixed honest seen mask; gains vs honest under the same defense"
+}

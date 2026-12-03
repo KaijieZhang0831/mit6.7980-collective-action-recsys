@@ -1,0 +1,523 @@
+{
+  "task": {
+    "dataset": "kuairec",
+    "model": "mf",
+    "target_seed": 0,
+    "train_seed": 1,
+    "defense": "cap2",
+    "level": 1,
+    "reg": 0.01,
+    "filter": "cap2",
+    "alpha": 0.2,
+    "strategy": "act",
+    "id": "kuairec_mf_t0_s1_cap2_a0.2_act"
+  },
+  "run_id": "final_defense_v1",
+  "source_hash": "a85728e86e801270d037e1ace4abf828fc17645a4c38d8fb1e0446c81dbba8b1",
+  "params": {
+    "dim": 64,
+    "batch_size": 8192,
+    "lr": 0.005,
+    "reg": 0.01,
+    "epochs": 50
+  },
+  "intervention": {
+    "selection": "category Jaccard, honest training popularity; no held-out preferences",
+    "main_eval_index": 1935,
+    "items": [
+      {
+        "eval_index": 1935,
+        "log_index": 5686,
+        "pop": 47,
+        "categories": [
+          6
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 2838,
+        "log_index": 8690,
+        "pop": 47,
+        "categories": [
+          6
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 914,
+        "log_index": 2495,
+        "pop": 48,
+        "categories": [
+          6
+        ],
+        "jaccard": 1.0
+      },
+      {
+        "eval_index": 677,
+        "log_index": 2001,
+        "pop": 47,
+        "categories": [
+          11
+        ],
+        "jaccard": 0.0
+      },
+      {
+        "eval_index": 346,
+        "log_index": 779,
+        "pop": 48,
+        "categories": [
+          9,
+          25,
+          28
+        ],
+        "jaccard": 0.0
+      }
+    ],
+    "intervention_seed": 0,
+    "position": "random",
+    "n_fake_per_item": 6,
+    "total_per_member": 6,
+    "event_budget": 1656,
+    "target_eval_indices": [
+      1935
+    ],
+    "target_log_indices": [
+      5686
+    ]
+  },
+  "filter": {
+    "filter": "cap2",
+    "removed": 9683,
+    "removed_fake": 1104,
+    "kept_fake": 552
+  },
+  "primary": {
+    "sw_majority": 1131.452234587967,
+    "norm_majority": 0.8187063926106852,
+    "hit_majority": 0.17945007235890015,
+    "tgt_top10_majority": 0.22575976845151954,
+    "sw_picky": 21.90411316619169,
+    "norm_picky": 0.7553142471100582,
+    "hit_picky": 0.13793103448275862,
+    "tgt_top10_picky": 0.4482758620689655,
+    "sw_other_minority": 0.0,
+    "norm_other_minority": NaN,
+    "hit_other_minority": NaN,
+    "tgt_top10_other_minority": NaN,
+    "sw_all": 1153.3563477541588,
+    "norm_all": 0.8174035065585817,
+    "hit_all": 0.1785967399007796,
+    "tgt_top10_all": 0.2303330970942594,
+    "sw_collective": 197.07601159553283,
+    "norm_collective": 0.7140435202736697,
+    "hit_collective": 0.05434782608695652,
+    "tgt_top10_collective": 0.6666666666666666,
+    "sw_majority_noncollective": 934.3762229924344,
+    "norm_majority_noncollective": 0.8448247947490365,
+    "hit_majority_noncollective": 0.21066907775768534,
+    "tgt_top10_majority_noncollective": 0.11573236889692586,
+    "frac_rec_target": 0.2303330970942594,
+    "tgt_top1_picky": 0.3103448275862069,
+    "n_worse": 703,
+    "n_better": 704,
+    "n_worse_majority_noncoll": 513,
+    "n_worse_collective": 179,
+    "n_worse_other_minority": 0,
+    "n_better_picky": 18,
+    "sw_gain": -17.928102254694977,
+    "h_norm_majority_noncollective": 0.8496936434451099,
+    "h_norm_collective": 0.7601618441431651
+  },
+  "heldout": {
+    "recall@20": 0.22094738098620684,
+    "ndcg@20": 0.20474630527403118,
+    "n_eval_users": 1411
+  },
+  "training": {
+    "steps": 6000,
+    "fit_seconds": 63.17050909996033,
+    "history": [
+      {
+        "epoch": 1,
+        "loss_per_config": [
+          0.66972
+        ],
+        "sec": 1.27
+      },
+      {
+        "epoch": 2,
+        "loss_per_config": [
+          0.36209
+        ],
+        "sec": 2.57
+      },
+      {
+        "epoch": 3,
+        "loss_per_config": [
+          0.32845
+        ],
+        "sec": 3.8
+      },
+      {
+        "epoch": 4,
+        "loss_per_config": [
+          0.31717
+        ],
+        "sec": 5.08
+      },
+      {
+        "epoch": 5,
+        "loss_per_config": [
+          0.31154
+        ],
+        "sec": 6.35
+      },
+      {
+        "epoch": 6,
+        "loss_per_config": [
+          0.30853
+        ],
+        "sec": 7.61
+      },
+      {
+        "epoch": 7,
+        "loss_per_config": [
+          0.30609
+        ],
+        "sec": 8.9
+      },
+      {
+        "epoch": 8,
+        "loss_per_config": [
+          0.30535
+        ],
+        "sec": 10.19
+      },
+      {
+        "epoch": 9,
+        "loss_per_config": [
+          0.30409
+        ],
+        "sec": 11.49
+      },
+      {
+        "epoch": 10,
+        "loss_per_config": [
+          0.30368
+        ],
+        "sec": 12.78
+      },
+      {
+        "epoch": 11,
+        "loss_per_config": [
+          0.30264
+        ],
+        "sec": 14.05
+      },
+      {
+        "epoch": 12,
+        "loss_per_config": [
+          0.3026
+        ],
+        "sec": 15.29
+      },
+      {
+        "epoch": 13,
+        "loss_per_config": [
+          0.30131
+        ],
+        "sec": 16.53
+      },
+      {
+        "epoch": 14,
+        "loss_per_config": [
+          0.30171
+        ],
+        "sec": 17.8
+      },
+      {
+        "epoch": 15,
+        "loss_per_config": [
+          0.30163
+        ],
+        "sec": 19.08
+      },
+      {
+        "epoch": 16,
+        "loss_per_config": [
+          0.30099
+        ],
+        "sec": 20.36
+      },
+      {
+        "epoch": 17,
+        "loss_per_config": [
+          0.30069
+        ],
+        "sec": 21.65
+      },
+      {
+        "epoch": 18,
+        "loss_per_config": [
+          0.30026
+        ],
+        "sec": 22.68
+      },
+      {
+        "epoch": 19,
+        "loss_per_config": [
+          0.30001
+        ],
+        "sec": 23.73
+      },
+      {
+        "epoch": 20,
+        "loss_per_config": [
+          0.29984
+        ],
+        "sec": 24.87
+      },
+      {
+        "epoch": 21,
+        "loss_per_config": [
+          0.29932
+        ],
+        "sec": 26.15
+      },
+      {
+        "epoch": 22,
+        "loss_per_config": [
+          0.29916
+        ],
+        "sec": 27.42
+      },
+      {
+        "epoch": 23,
+        "loss_per_config": [
+          0.29955
+        ],
+        "sec": 28.68
+      },
+      {
+        "epoch": 24,
+        "loss_per_config": [
+          0.29967
+        ],
+        "sec": 29.94
+      },
+      {
+        "epoch": 25,
+        "loss_per_config": [
+          0.29953
+        ],
+        "sec": 31.19
+      },
+      {
+        "epoch": 26,
+        "loss_per_config": [
+          0.29944
+        ],
+        "sec": 32.48
+      },
+      {
+        "epoch": 27,
+        "loss_per_config": [
+          0.29939
+        ],
+        "sec": 33.73
+      },
+      {
+        "epoch": 28,
+        "loss_per_config": [
+          0.29896
+        ],
+        "sec": 34.99
+      },
+      {
+        "epoch": 29,
+        "loss_per_config": [
+          0.299
+        ],
+        "sec": 36.26
+      },
+      {
+        "epoch": 30,
+        "loss_per_config": [
+          0.29898
+        ],
+        "sec": 37.51
+      },
+      {
+        "epoch": 31,
+        "loss_per_config": [
+          0.29903
+        ],
+        "sec": 38.8
+      },
+      {
+        "epoch": 32,
+        "loss_per_config": [
+          0.29881
+        ],
+        "sec": 40.04
+      },
+      {
+        "epoch": 33,
+        "loss_per_config": [
+          0.29869
+        ],
+        "sec": 41.32
+      },
+      {
+        "epoch": 34,
+        "loss_per_config": [
+          0.29905
+        ],
+        "sec": 42.6
+      },
+      {
+        "epoch": 35,
+        "loss_per_config": [
+          0.29845
+        ],
+        "sec": 43.9
+      },
+      {
+        "epoch": 36,
+        "loss_per_config": [
+          0.2983
+        ],
+        "sec": 45.21
+      },
+      {
+        "epoch": 37,
+        "loss_per_config": [
+          0.29898
+        ],
+        "sec": 46.54
+      },
+      {
+        "epoch": 38,
+        "loss_per_config": [
+          0.29818
+        ],
+        "sec": 47.82
+      },
+      {
+        "epoch": 39,
+        "loss_per_config": [
+          0.29857
+        ],
+        "sec": 49.08
+      },
+      {
+        "epoch": 40,
+        "loss_per_config": [
+          0.29842
+        ],
+        "sec": 50.39
+      },
+      {
+        "epoch": 41,
+        "loss_per_config": [
+          0.29801
+        ],
+        "sec": 51.69
+      },
+      {
+        "epoch": 42,
+        "loss_per_config": [
+          0.29903
+        ],
+        "sec": 53.0
+      },
+      {
+        "epoch": 43,
+        "loss_per_config": [
+          0.2978
+        ],
+        "sec": 54.3
+      },
+      {
+        "epoch": 44,
+        "loss_per_config": [
+          0.29833
+        ],
+        "sec": 55.63
+      },
+      {
+        "epoch": 45,
+        "loss_per_config": [
+          0.29801
+        ],
+        "sec": 56.95
+      },
+      {
+        "epoch": 46,
+        "loss_per_config": [
+          0.29841
+        ],
+        "sec": 58.21
+      },
+      {
+        "epoch": 47,
+        "loss_per_config": [
+          0.2986
+        ],
+        "sec": 59.5
+      },
+      {
+        "epoch": 48,
+        "loss_per_config": [
+          0.29882
+        ],
+        "sec": 60.77
+      },
+      {
+        "epoch": 49,
+        "loss_per_config": [
+          0.29804
+        ],
+        "sec": 61.99
+      },
+      {
+        "epoch": 50,
+        "loss_per_config": [
+          0.2979
+        ],
+        "sec": 63.17
+      }
+    ],
+    "config": {
+      "dim": 64,
+      "lr": 0.005,
+      "reg": 0.01,
+      "epochs": 50,
+      "batch_size": 8192,
+      "seed": 1,
+      "device": "cuda",
+      "n_layers": 3,
+      "temperature": 0.05,
+      "logq": true,
+      "logq_exclude_fake": false,
+      "use_uid": false,
+      "hidden": 128,
+      "maxlen": 50,
+      "sas_windows": "last",
+      "n_blocks": 2,
+      "n_heads": 1,
+      "dropout": 0.2,
+      "eval_every": 5,
+      "throttle_s": 0.0,
+      "patience": 0,
+      "extra": {
+        "duty": 0.0
+      }
+    }
+  },
+  "device": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.9.0+cu128",
+  "job_id": "31291065",
+  "completed_at": 1796207035.0431814,
+  "note": "primary welfare: fixed honest seen mask; gains vs honest under the same defense"
+}
