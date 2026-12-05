@@ -13,8 +13,10 @@ cd report && tectonic main.tex
 
 `tectonic` is installed on Steven's machine; `pdflatex main && bibtex main && pdflatex main && pdflatex main`
 works too. Figures are loaded from `../results/` directly, so no copying is needed for figures that
-are already in the repository. If the course provides `neurips_2024.sty`, drop it in this folder and
-replace the `geometry`/`times` lines at the top of `main.tex` with `\usepackage{neurips_2024}`.
+are already in the repository. Formatting is the NeurIPS 2025 style (`neurips_2025.sty` in this
+folder, loaded with the `[final]` option so author names show). The first-page foot line is set to
+the course, not a NeurIPS track. If the course hands out another year's style file, swap the `.sty`
+and the `\usepackage` line; nothing else depends on it.
 
 ## Section owners
 
