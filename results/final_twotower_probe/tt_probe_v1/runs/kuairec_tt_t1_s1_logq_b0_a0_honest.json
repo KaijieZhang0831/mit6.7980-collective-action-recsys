@@ -1,0 +1,158 @@
+{
+  "task": {
+    "dataset": "kuairec",
+    "model": "twotower",
+    "target_seed": 1,
+    "train_seed": 1,
+    "arm": "logq_b0",
+    "probe": {
+      "logq_beta": 0.0
+    },
+    "alpha": 0.0,
+    "strategy": "honest",
+    "id": "kuairec_tt_t1_s1_logq_b0_a0_honest"
+  },
+  "run_id": "tt_probe_v1",
+  "source_hash": "0bb3a6c8c32c7ffa85da3a0721d3f64074153158ceea23f888123fe0c067e1d8",
+  "params": {
+    "dim": 64,
+    "hidden": 128,
+    "dropout": 0.1,
+    "batch_size": 2048,
+    "reg": 1e-06,
+    "logq": true,
+    "use_uid": false,
+    "lr": 0.005,
+    "temperature": 0.1,
+    "epochs": 6
+  },
+  "intervention": {
+    "event_budget": 0
+  },
+  "primary": {
+    "sw_majority": 702.1290490099962,
+    "norm_majority": 0.5033183147025062,
+    "hit_majority": 0.02939068100358423,
+    "tgt_top10_majority": 0.0014336917562724014,
+    "sw_picky": 7.8007402236160095,
+    "norm_picky": 0.4875462639760006,
+    "hit_picky": 0.0,
+    "tgt_top10_picky": 0.0,
+    "sw_other_minority": 0.0,
+    "norm_other_minority": NaN,
+    "hit_other_minority": NaN,
+    "tgt_top10_other_minority": NaN,
+    "sw_all": 709.9297892336122,
+    "norm_all": 0.5031394679189314,
+    "hit_all": 0.029057406094968107,
+    "tgt_top10_all": 0.001417434443656981,
+    "sw_collective": 0.0,
+    "norm_collective": NaN,
+    "hit_collective": NaN,
+    "tgt_top10_collective": NaN,
+    "sw_majority_noncollective": 702.1290490099962,
+    "norm_majority_noncollective": 0.5033183147025062,
+    "hit_majority_noncollective": 0.02939068100358423,
+    "tgt_top10_majority_noncollective": 0.0014336917562724014,
+    "frac_rec_target": 0.001417434443656981,
+    "tgt_top1_picky": 0.0
+  },
+  "mech": {
+    "score_niche": 0.03905579447746277,
+    "thr10_niche": 0.24805153906345367,
+    "margin_niche": -0.2089957296848297,
+    "rank_med_niche": 1288.0,
+    "cos_target_mean_niche": 0.04442082345485687,
+    "userpop_niche": -0.022322668339307402,
+    "score_popcomp_niche": -0.01531757395238631,
+    "score_bystander": 0.010088308714330196,
+    "thr10_bystander": 0.2802755832672119,
+    "margin_bystander": -0.27018725872039795,
+    "rank_med_bystander": 984.0,
+    "cos_target_mean_bystander": 0.011894307099282742,
+    "userpop_bystander": -0.029870036430964836,
+    "score_popcomp_bystander": -0.020496496433005416,
+    "target_pop_honest": 62.0,
+    "target_pop_train": 62.0,
+    "target_logq_train": -9.430784800061417,
+    "target_logq_honest": -9.430784800061417,
+    "target_cos_popdir": 0.6861892010201126,
+    "target_rawnorm": 30.8846492767334,
+    "item_rawnorm_median": 44.0599479675293,
+    "target_rawnorm_pct": 0.1145175834084761,
+    "user_norm_median": 1.0,
+    "corr_itempop_meanscore": 0.003602227237707675
+  },
+  "heldout": {
+    "recall@20": 0.0064678883601633425,
+    "ndcg@20": 0.006119112621041696,
+    "n_eval_users": 1411
+  },
+  "training": {
+    "steps": 2874,
+    "fit_seconds": 55.318713426589966,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 7.361504011213904,
+        "sec": 9.57
+      },
+      {
+        "epoch": 2,
+        "loss": 7.243771893495309,
+        "sec": 18.73
+      },
+      {
+        "epoch": 3,
+        "loss": 7.197613900290153,
+        "sec": 27.87
+      },
+      {
+        "epoch": 4,
+        "loss": 7.165345799201217,
+        "sec": 37.0
+      },
+      {
+        "epoch": 5,
+        "loss": 7.144169626255872,
+        "sec": 46.17
+      },
+      {
+        "epoch": 6,
+        "loss": 7.129932173607494,
+        "sec": 55.32
+      }
+    ],
+    "config": {
+      "dim": 64,
+      "lr": 0.005,
+      "reg": 1e-06,
+      "epochs": 6,
+      "batch_size": 2048,
+      "seed": 1,
+      "device": "cuda",
+      "n_layers": 3,
+      "temperature": 0.1,
+      "logq": true,
+      "logq_exclude_fake": false,
+      "use_uid": false,
+      "hidden": 128,
+      "maxlen": 50,
+      "sas_windows": "last",
+      "n_blocks": 2,
+      "n_heads": 1,
+      "dropout": 0.1,
+      "eval_every": 5,
+      "throttle_s": 0.0,
+      "patience": 0,
+      "extra": {}
+    },
+    "probe": {
+      "logq_beta": 0.0
+    }
+  },
+  "device": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.9.0+cu128",
+  "job_id": "32567545",
+  "completed_at": 1796946621.189153
+}

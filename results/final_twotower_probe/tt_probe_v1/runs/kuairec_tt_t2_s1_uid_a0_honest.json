@@ -1,0 +1,156 @@
+{
+  "task": {
+    "dataset": "kuairec",
+    "model": "twotower",
+    "target_seed": 2,
+    "train_seed": 1,
+    "arm": "uid",
+    "probe": {
+      "use_uid": true
+    },
+    "alpha": 0.0,
+    "strategy": "honest",
+    "id": "kuairec_tt_t2_s1_uid_a0_honest"
+  },
+  "run_id": "tt_probe_v1",
+  "source_hash": "0bb3a6c8c32c7ffa85da3a0721d3f64074153158ceea23f888123fe0c067e1d8",
+  "params": {
+    "dim": 64,
+    "hidden": 128,
+    "dropout": 0.1,
+    "batch_size": 2048,
+    "reg": 1e-06,
+    "logq": true,
+    "use_uid": false,
+    "lr": 0.005,
+    "temperature": 0.1,
+    "epochs": 6
+  },
+  "intervention": {
+    "event_budget": 0
+  },
+  "primary": {
+    "sw_majority": 1170.3946737963295,
+    "norm_majority": 0.8450503059901295,
+    "hit_majority": 0.16173285198555956,
+    "tgt_top10_majority": 0.0,
+    "sw_picky": 19.023963225601893,
+    "norm_picky": 0.7316908932923805,
+    "hit_picky": 0.038461538461538464,
+    "tgt_top10_picky": 0.0,
+    "sw_other_minority": 0.0,
+    "norm_other_minority": NaN,
+    "hit_other_minority": NaN,
+    "tgt_top10_other_minority": NaN,
+    "sw_all": 1189.4186370219313,
+    "norm_all": 0.8429614720212129,
+    "hit_all": 0.15946137491141035,
+    "tgt_top10_all": 0.0,
+    "sw_collective": 0.0,
+    "norm_collective": NaN,
+    "hit_collective": NaN,
+    "tgt_top10_collective": NaN,
+    "sw_majority_noncollective": 1170.3946737963295,
+    "norm_majority_noncollective": 0.8450503059901295,
+    "hit_majority_noncollective": 0.16173285198555956,
+    "tgt_top10_majority_noncollective": 0.0,
+    "frac_rec_target": 0.0,
+    "tgt_top1_picky": 0.0
+  },
+  "mech": {
+    "score_niche": -0.1890537589788437,
+    "thr10_niche": 0.19536805152893066,
+    "margin_niche": -0.38442179560661316,
+    "rank_med_niche": 2968.5,
+    "cos_target_mean_niche": -0.20477153360843658,
+    "userpop_niche": 0.04876345264167191,
+    "score_popcomp_niche": 0.03224328143195835,
+    "score_bystander": -0.1765766441822052,
+    "thr10_bystander": 0.34810587763786316,
+    "margin_bystander": -0.5246825218200684,
+    "rank_med_bystander": 2713.0,
+    "cos_target_mean_bystander": -0.20744013786315918,
+    "userpop_bystander": 0.04407745663651332,
+    "score_popcomp_bystander": 0.029144815679468916,
+    "target_pop_honest": 35.0,
+    "target_pop_train": 35.0,
+    "target_logq_train": -10.002571123617095,
+    "target_logq_honest": -10.002571123617095,
+    "target_cos_popdir": 0.6612181805273593,
+    "target_rawnorm": 26.253692626953125,
+    "item_rawnorm_median": 23.863229751586914,
+    "target_rawnorm_pct": 0.6780883678990082,
+    "user_norm_median": 1.0,
+    "corr_itempop_meanscore": 0.8592043494485979
+  },
+  "heldout": {
+    "recall@20": 0.12449150277239177,
+    "ndcg@20": 0.10935276595168536,
+    "n_eval_users": 1411
+  },
+  "training": {
+    "steps": 2874,
+    "fit_seconds": 14.109011888504028,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 7.497968535333685,
+        "sec": 1.93
+      },
+      {
+        "epoch": 2,
+        "loss": 7.260336842069049,
+        "sec": 4.37
+      },
+      {
+        "epoch": 3,
+        "loss": 7.215407037038146,
+        "sec": 6.8
+      },
+      {
+        "epoch": 4,
+        "loss": 7.172381676811266,
+        "sec": 9.24
+      },
+      {
+        "epoch": 5,
+        "loss": 7.135936135787804,
+        "sec": 11.67
+      },
+      {
+        "epoch": 6,
+        "loss": 7.1111112457227605,
+        "sec": 14.11
+      }
+    ],
+    "config": {
+      "dim": 64,
+      "lr": 0.005,
+      "reg": 1e-06,
+      "epochs": 6,
+      "batch_size": 2048,
+      "seed": 1,
+      "device": "cuda",
+      "n_layers": 3,
+      "temperature": 0.1,
+      "logq": true,
+      "logq_exclude_fake": false,
+      "use_uid": true,
+      "hidden": 128,
+      "maxlen": 50,
+      "sas_windows": "last",
+      "n_blocks": 2,
+      "n_heads": 1,
+      "dropout": 0.1,
+      "eval_every": 5,
+      "throttle_s": 0.0,
+      "patience": 0,
+      "extra": {}
+    },
+    "probe": {}
+  },
+  "device": "NVIDIA L40S",
+  "torch": "2.9.0+cu128",
+  "job_id": "32567729",
+  "completed_at": 1796948599.0059671
+}

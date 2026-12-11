@@ -1,0 +1,156 @@
+{
+  "task": {
+    "dataset": "kuairec",
+    "model": "twotower",
+    "target_seed": 1,
+    "train_seed": 2,
+    "arm": "uid",
+    "probe": {
+      "use_uid": true
+    },
+    "alpha": 0.0,
+    "strategy": "honest",
+    "id": "kuairec_tt_t1_s2_uid_a0_honest"
+  },
+  "run_id": "tt_probe_v1",
+  "source_hash": "0bb3a6c8c32c7ffa85da3a0721d3f64074153158ceea23f888123fe0c067e1d8",
+  "params": {
+    "dim": 64,
+    "hidden": 128,
+    "dropout": 0.1,
+    "batch_size": 2048,
+    "reg": 1e-06,
+    "logq": true,
+    "use_uid": false,
+    "lr": 0.005,
+    "temperature": 0.1,
+    "epochs": 6
+  },
+  "intervention": {
+    "event_budget": 0
+  },
+  "primary": {
+    "sw_majority": 1191.0456681561868,
+    "norm_majority": 0.8537961778897396,
+    "hit_majority": 0.2014336917562724,
+    "tgt_top10_majority": 0.0,
+    "sw_picky": 12.62888702896657,
+    "norm_picky": 0.7893054393104106,
+    "hit_picky": 0.0625,
+    "tgt_top10_picky": 0.0,
+    "sw_other_minority": 0.0,
+    "norm_other_minority": NaN,
+    "hit_other_minority": NaN,
+    "tgt_top10_other_minority": NaN,
+    "sw_all": 1203.6745551851534,
+    "norm_all": 0.8530648867364659,
+    "hit_all": 0.1998582565556343,
+    "tgt_top10_all": 0.0,
+    "sw_collective": 0.0,
+    "norm_collective": NaN,
+    "hit_collective": NaN,
+    "tgt_top10_collective": NaN,
+    "sw_majority_noncollective": 1191.0456681561868,
+    "norm_majority_noncollective": 0.8537961778897396,
+    "hit_majority_noncollective": 0.2014336917562724,
+    "tgt_top10_majority_noncollective": 0.0,
+    "frac_rec_target": 0.0,
+    "tgt_top1_picky": 0.0
+  },
+  "mech": {
+    "score_niche": -0.11163534224033356,
+    "thr10_niche": 0.2744547128677368,
+    "margin_niche": -0.38609007000923157,
+    "rank_med_niche": 2726.5,
+    "cos_target_mean_niche": -0.12769123911857605,
+    "userpop_niche": 0.08085995949085614,
+    "score_popcomp_niche": 0.04156706178778434,
+    "score_bystander": -0.17558416724205017,
+    "thr10_bystander": 0.36444106698036194,
+    "margin_bystander": -0.5400252342224121,
+    "rank_med_bystander": 2691.0,
+    "cos_target_mean_bystander": -0.20819339156150818,
+    "userpop_bystander": 0.03928384188611046,
+    "score_popcomp_bystander": 0.02019434455846046,
+    "target_pop_honest": 62.0,
+    "target_pop_train": 62.0,
+    "target_logq_train": -9.430784800061417,
+    "target_logq_honest": -9.430784800061417,
+    "target_cos_popdir": 0.5140623622558809,
+    "target_rawnorm": 21.20659637451172,
+    "item_rawnorm_median": 24.261028289794922,
+    "target_rawnorm_pct": 0.2602945596633604,
+    "user_norm_median": 1.0,
+    "corr_itempop_meanscore": 0.8750479756458559
+  },
+  "heldout": {
+    "recall@20": 0.1668496475285734,
+    "ndcg@20": 0.14967498953925762,
+    "n_eval_users": 1411
+  },
+  "training": {
+    "steps": 2874,
+    "fit_seconds": 14.421831607818604,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 7.479975962190887,
+        "sec": 2.4
+      },
+      {
+        "epoch": 2,
+        "loss": 7.2550846529902895,
+        "sec": 4.83
+      },
+      {
+        "epoch": 3,
+        "loss": 7.214044840699198,
+        "sec": 7.27
+      },
+      {
+        "epoch": 4,
+        "loss": 7.171564860732172,
+        "sec": 9.71
+      },
+      {
+        "epoch": 5,
+        "loss": 7.136314314442039,
+        "sec": 11.98
+      },
+      {
+        "epoch": 6,
+        "loss": 7.111498813788428,
+        "sec": 14.42
+      }
+    ],
+    "config": {
+      "dim": 64,
+      "lr": 0.005,
+      "reg": 1e-06,
+      "epochs": 6,
+      "batch_size": 2048,
+      "seed": 2,
+      "device": "cuda",
+      "n_layers": 3,
+      "temperature": 0.1,
+      "logq": true,
+      "logq_exclude_fake": false,
+      "use_uid": true,
+      "hidden": 128,
+      "maxlen": 50,
+      "sas_windows": "last",
+      "n_blocks": 2,
+      "n_heads": 1,
+      "dropout": 0.1,
+      "eval_every": 5,
+      "throttle_s": 0.0,
+      "patience": 0,
+      "extra": {}
+    },
+    "probe": {}
+  },
+  "device": "NVIDIA L40S",
+  "torch": "2.9.0+cu128",
+  "job_id": "32567729",
+  "completed_at": 1796948703.8289206
+}

@@ -70,11 +70,38 @@
   - Nobody re-derived any number outside the scripts.
   - The SASRec result where participants and welfare rise is not explained.
 
+## Kaijie Zhang: MS1, MS2 and final supplementary experiments (Nov – Dec 2026)
+
+**Tools.** Claude Code 2.1.33x, model Claude Opus 5.5.
+
+**What Kaijie did.** Kaijie set the research questions and made the design decisions for each phase:
+- **MS1:** Kaijie reproduced the truncated-SVD results of Fedorova et al. on synthetic data and compared different ways of forming the collective. He found two things:
+  - The theoretical guarantee is much narrower than the range where the collective actually succeeds.
+  - A collective drawn from a single taste group can have its effect absorbed by the model.
+
+  He also redid the paper's Goodreads experiment.
+- **MS2:** Kaijie replaced the SVD recommender with four learned recommenders and kept everything else fixed. He varied the collective's size and makeup on synthetic data and on KuaiRec. He also defined the success criterion and designed an ablation of the two-tower model.
+- **Final phase:** Kaijie designed five analyses:
+  - platform defenses at different collective sizes;
+  - the participation game, covering free-riding, coordination, and who pays the cost;
+  - the platform–collective game and its equilibria;
+  - a generative recommender;
+  - a deep dive into why the two-tower model responds differently.
+
+Kaijie also chose the follow-up experiments and reviewed the results. He caught logic errors in the analysis, such as how members' costs were counted in the coordination-game argument.
+
+**What Claude Code did.**
+- **Code generation.** Claude Code wrote the code for Kaijie's designs:
+  - **MS1:** the simulation pipeline and the paper's theoretical conditions. It also converted the authors' Goodreads notebook and checked that the result matched the original.
+  - **MS2:** training and evaluation for the four learned recommenders, including tuning and sanity checks.
+  - **Final phase:** the experiment and analysis scripts. These scripts can resume interrupted runs and keep results from different code versions separate.
+  - **Tests:** unit tests for the simulation code.
+- **Running and monitoring.** Claude Code launched the experiments and tracked their progress. It resumed interrupted runs and checked that all results were complete before analysis.
+
 ## Other members and phases
 
 _TODO for each teammate: tools and versions, what they were used for (code, experiment design, figure scripts, literature search, proofreading), and what was checked by hand._
 
-- Kaijie Zhang: MS1, MS2, final supplementary experiments (`experiments/final_*`). _TODO_
 - Yikai Zhang: MS3 (FASRC runs). _TODO_
 - Slides: the deck skeleton and speaker notes were drafted with Claude Code and then edited by the team. _TODO: confirm._
 - Report: the skeleton was generated with Claude Code from the repository's results files. Every number in the report should trace to a file under `results/`. _TODO: confirm._

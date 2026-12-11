@@ -1,0 +1,33 @@
+# Final: which part of the two-tower model makes its response to the collective differ (KuaiRec, MIT Engaging).
+#
+# Every arm changes one piece of the tuned two-tower (results/ms2/kuairec/tuned.json) and trains its own
+# honest baseline plus one collective fit per alpha (multi_single: 6 views of the target per member).
+#   logQ:          logits - beta * log q(item); beta 0 / 0.5 / 1 (base); "frozen" = q from honest events only
+#   temperature:   tau 0.05 / 0.1 (base) / 0.3 on cosine scores
+#   regularization and normalization: weight decay 1e-4 on the cosine model; plain dot product (no L2
+#                  normalization of the tower outputs, tau 1) at weight decay 1e-6 and 1e-4
+#   user tower:    add a user-id embedding (use_uid)
+#   negatives:     2048 uniformly sampled items per step instead of the other items in the batch
+#   item tower:    item-id embedding only (no category features)
+
+run_id: tt_probe_v1
+targets: [0, 1, 2]
+train_seeds: [0, 1, 2]
+alphas: [0.01, 0.02, 0.05, 0.10, 0.20, 0.50]
+ms3_condition: multi_single
+save_vectors: {target: 0, seed: 0}     # user/item vectors (float16) saved for this target and seed only
+arms:
+  base: {}
+  logq_b0: {logq_beta: 0.0}
+  logq_b05: {logq_beta: 0.5}
+  logq_frozen: {logq_exclude_fake: true}
+  tau005: {temperature: 0.05}
+  tau03: {temperature: 0.3}
+  reg1e-4: {reg: 1.0e-4}
+  dot: {normalize: false, temperature: 1.0}
+  dot_reg1e-4: {normalize: false, temperature: 1.0, reg: 1.0e-4}
+  uid: {use_uid: true}
+  uniform_neg: {negatives: uniform}
+  nofeat: {item_features: false}
+dump_k: 20
+heldout_k: 20
