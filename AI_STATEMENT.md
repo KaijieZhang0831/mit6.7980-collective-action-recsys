@@ -5,6 +5,7 @@
 | Tool | Version | Used by | Used for |
 |---|---|---|---|
 | Claude Code (Anthropic CLI agent) | 2.1.33x, model Claude Opus 5.5 (`claude-opus-5-5`) | Chris Chen (MS4) | code generation and debugging, running and monitoring the GPU experiment, analysis scripts, first drafts of result summaries, proofreading the MS4 report section, checking figure quality |
+| OpenAI Codex | — | Yikai Zhang (MS3) | code generation and debugging, running and monitoring experiments |
 | _TODO: teammates add their tools_ | | | |
 
 ## Chris Chen: MS4, strategic platform (Nov 29 – Dec 1, 2026)
@@ -98,10 +99,25 @@ Kaijie also chose the follow-up experiments and reviewed the results. He caught 
   - **Tests:** unit tests for the simulation code.
 - **Running and monitoring.** Claude Code launched the experiments and tracked their progress. It resumed interrupted runs and checked that all results were complete before analysis.
 
+## Yikai Zhang: MS3, collective strategies and externalities (Nov – Dec 2026)
+
+**Tools.** OpenAI Codex.
+
+**What Yikai did.** Yikai led MS3, building on the models and experimental pipeline from MS1 and MS2.
+
+- **Experiment scope and priorities.** Yikai directed the work toward understanding how the collective should act and who is affected. The experiments compared concentrating interactions on one target versus spreading them across multiple items, and placing interactions at different positions in a user's history. They also evaluated effects on participants, target users, and non-participants.
+- **Compute and execution decisions.** Yikai provided access to Harvard FASRC and directed the experiment schedule. He prioritized the main MS3 experiments, requested longer GPU allocations to reduce repeated queuing, and decided to proceed with the completed results without making the TIGER extension a dependency.
+- **Investigation and interpretation.** Yikai questioned unexpectedly weak TIGER results and requested checks of the implementation and evaluation before interpreting them. He reviewed the main findings through discussions of the experimental setup, metrics, and plots, focusing on what the results meant for users.
+- **Team coordination and presentation.** Yikai coordinated the MS4 handoff, clarified whether teammates needed model weights or reproducible code and results, and requested that the summary tables and figures be committed. He also developed and refined the presentation explanations, including concrete examples to explain recommendation spillovers and the participation problem.
+
+**What Codex did.**
+
+- **Code generation.** Codex helped implement and debug the MS3 experiment, evaluation, and plotting scripts, and assisted with documentation and speaker-note drafts.
+- **Running and monitoring.** Codex prepared the FASRC environment, launched and monitored experiments, resumed interrupted runs, and organized the outputs for analysis and the MS4 handoff.
+
 ## Other members and phases
 
 _TODO for each teammate: tools and versions, what they were used for (code, experiment design, figure scripts, literature search, proofreading), and what was checked by hand._
 
-- Yikai Zhang: MS3 (FASRC runs). _TODO_
 - Slides: the deck skeleton and speaker notes were drafted with Claude Code and then edited by the team. _TODO: confirm._
 - Report: the skeleton was generated with Claude Code from the repository's results files. Every number in the report should trace to a file under `results/`. _TODO: confirm._
