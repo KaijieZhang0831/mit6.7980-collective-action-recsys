@@ -56,7 +56,8 @@
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \DeclareUrlCommand\srcurl{\urlstyle{tt}}
-\newcommand{\src}[1]{\textcolor{gray}{\footnotesize\srcurl{#1}}}
+\newcommand{\src}[1]{\ignorespaces}% source paths are kept in the .tex for traceability and not printed
+% To print them again: \renewcommand{\src}[1]{\textcolor{gray}{\footnotesize\srcurl{#1}}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{proposition}{Proposition}
 \newtheorem{definition}{Definition}
@@ -173,7 +174,7 @@ TIGER & 3-level semantic IDs, width 64, 30k steps & 0.038 (own protocol) \\
 \end{table}
 
 \subsection{Protocol and statistics}
-Every condition is one retraining of the recommender on the log with the collective's interactions added, compared with an honest model trained with the same seed on the same log without them. Members add $n_{\mathrm{fake}}$ interactions with the target (1--10 in the architecture sweep, 6 in the strategy, defense and generative-retrieval experiments). The architecture sweep uses 3 training seeds per synthetic world and the 3 target videos on KuaiRec; the strategy, defense and participation experiments use 5 training seeds for each of the 3 target videos; TIGER uses 3 seeds per target. Unless a table says otherwise, numbers are means over those runs with 95\% Student-$t$ intervals (strategy and defense sweeps) or $\pm 1$ s.e.\ (generative retrieval). \src{results/ms3/README.md; configs/final_defense.yaml}
+Every condition is one retraining of the recommender on the log with the collective's interactions added, compared with an honest model trained with the same seed on the same log without them. Members add $n_{\mathrm{fake}}$ interactions with the target (1--10 in the architecture sweep, 6 in the strategy, defense and generative-retrieval experiments). The architecture sweep uses 3 training seeds per synthetic world and the 3 target videos on KuaiRec; the strategy, defense and participation experiments use 5 training seeds for each of the 3 target videos; TIGER uses 3 seeds per target. Unless a table says otherwise, numbers are means over those runs with 95\% Student-$t$ intervals (strategy and defense sweeps) or $\pm 1$ s.e.\ (generative retrieval). \src{results/ms3/README.md; configs/final_defense.yaml} Code, configurations and all result files are at \url{https://github.com/KaijieZhang0831/mit6.7980-collective-action-recsys}; every number in this report is read from a file under \texttt{results/}.
 
 % ---------------------------------------------------------------------------
 \section{Results}
@@ -183,11 +184,7 @@ Every condition is one retraining of the recommender on the log with the collect
 % OWNER: Kaijie
 % CLAIM: the simulator matches the paper on its own matrix and on three synthetic worlds, so the
 % deviations in 5.2-5.7 are properties of the recommenders, not of the simulator.
-On the paper's toy matrix the sufficient window of Corollary~3.1 is $[0.772, 1.000]$ and Algorithm~1 picks $\eta^* = 0.886$; the uprating is a Pareto improvement at $\eta^*$ in 5 of 5 seeds, and the empirical Pareto window is $[0.35, 0.99]$. On the clean block world the theory gives $[0.582, 0.705]$ and $\eta^* = 0.644$, again Pareto in 5 of 5 seeds inside an empirical window of $[0.34, 0.90]$. Over a sweep of collective fractions and compositions, every trial that satisfied the sufficient condition was a Pareto success. The condition is only sufficient: on the richer worlds it gives no window, while Pareto successes still occur for a few uprating strengths. On Goodreads we rebuilt the paper's $18{,}892 \times 9$ user--genre matrix and recover its singular values ($\sigma_1 = 22{,}453$, $\sigma_2 = 4{,}948$), favourite-genre counts and collective sizes; the total welfare gain matches the paper's within 0.6 percentage points in every case. \src{results/ms1/summary.md; results/ms1_goodreads/summary.md}
-\begin{figure}[h]\centering
-  \includegraphics[width=\linewidth]{ms1/figures/fig_success_window_vs_alpha.pdf}
-  \caption{Share of the uprating grid that gives a Pareto success against the collective fraction, on the paper's toy matrix and three synthetic worlds; lines are collective compositions. \protect\src{results/ms1/figures/fig_success_window_vs_alpha.pdf}}
-\end{figure}
+On the paper's toy matrix the sufficient window of Corollary~3.1 is $[0.772, 1.000]$ and Algorithm~1 picks $\eta^* = 0.886$; the uprating is a Pareto improvement at $\eta^*$ in 5 of 5 seeds, and the empirical Pareto window is $[0.35, 0.99]$. On the clean block world the theory gives $[0.582, 0.705]$ and $\eta^* = 0.644$, again Pareto in 5 of 5 seeds inside an empirical window of $[0.34, 0.90]$. Over a sweep of collective fractions and compositions, every trial that satisfied the sufficient condition was a Pareto success (Figure~\ref{fig:ms1window}, Appendix~\ref{app:figs}). The condition is only sufficient: on the richer worlds it gives no window, while Pareto successes still occur for a few uprating strengths. On Goodreads we rebuilt the paper's $18{,}892 \times 9$ user--genre matrix and recover its singular values ($\sigma_1 = 22{,}453$, $\sigma_2 = 4{,}948$), favourite-genre counts and collective sizes; the total welfare gain matches the paper's within 0.6 percentage points in every case. \src{results/ms1/summary.md; results/ms1_goodreads/summary.md}
 
 \subsection{Which recommenders a collective can move}
 \label{sec:arch}
@@ -198,7 +195,7 @@ On the paper's toy matrix the sufficient window of Corollary~3.1 is $[0.772, 1.0
 % there is nothing to fix there; the suppression (and the member cost in 5.4) appears once niche
 % users also watch mainstream content. This is why the paper's Pareto window and our 0/N do not
 % contradict each other; say it here, Steven repeats it in the discussion.
-On KuaiRec, with heavy (most active) members, the share of the target group that gets the video (reach) is half at a 1\% collective for two-tower, half at 10--20\% for MF and LightGCN, and a fifth at 20\% for SASRec (Table~\ref{tab:defense}). In the broader architecture sweep, truncated SVD meets the success criterion only with a 10\% heavy, 30\% taste-concentrated or 75\% random collective, and SASRec only at 20\% or more. \src{results/final_defense/final_defense_v1/analysis/summary.md; results/ms2/summary.md}\\
+On KuaiRec, with heavy (most active) members, the share of the target group that gets the video (reach) is half at a 1\% collective for two-tower, half at 10--20\% for MF and LightGCN, and a fifth at 20\% for SASRec (Table~\ref{tab:defense}). In the broader architecture sweep, truncated SVD meets the success criterion only with a 10\% heavy, 30\% taste-concentrated or 75\% random collective, and SASRec only at 20\% or more. \src{results/final_defense/final_defense_v1/analysis/summary.md; results/ms2/summary.md}
 \begin{figure}[h]\centering
   \includegraphics[width=0.9\linewidth]{fig_reach_vs_size_by_model.pdf}
   \caption{Share of the target group reached against collective size, five recommenders, random collective with ten interactions per member, bands $\pm 1$ s.e. (a) Synthetic niche world. (b) KuaiRec. \protect\src{figures/fig_reach_vs_size_by_model.pdf; slide 5 (Kaijie); plotting script not in repository}}
@@ -227,15 +224,11 @@ On KuaiRec, with heavy (most active) members, the share of the target group that
 % depends on a protocol choice (re-show or not). 5.5 and 5.6 rest on "members pay".
 % CHECK: two-tower does raise the target group's welfare at alpha = 5% (MS4) and is still not
 % Pareto because participants lose about 0.10. Say both: success yes, Pareto no.
-No strict Pareto improvement occurred in any KuaiRec run of the architecture, strategy or defense experiments, and in the final grid at least 236 users are worse off in every run. \src{results/final_defense/final_defense_v1/runs/*_act.json, fields primary.n_worse and primary.n_better_picky, with the rule of experiments/ms2_analyze.py} The target group's welfare moves little even when reach is high, because the video displaces something the user also liked from the top-10: at a 10\% collective the target group gains 0.023 (MF), 0.031 (two-tower) and 0.014 (LightGCN). Someone else pays, and who depends on whether the platform may re-recommend a video the user has already interacted with. If it may (the shown protocol), members are recommended the video they promoted and lose 0.061 (MF), 0.085 (two-tower) and 0.028 (LightGCN), while non-members lose 0.009, 0.021 and 0.003. If it hides seen videos (the hidden protocol), members lose almost nothing (0.002 for MF) and the cost falls on bystanders, who are shown a video they did not ask for. SASRec is the exception, since its collective raises everyone's welfare slightly. \src{results/final_defense/final_defense_v1/game/summary.md; results/final_defense/final_defense_v1/analysis/summary.md}
+No strict Pareto improvement occurred in any KuaiRec run of the architecture, strategy or defense experiments, and in the final grid at least 236 users are worse off in every run. \src{results/final_defense/final_defense_v1/runs/*_act.json, fields primary.n_worse and primary.n_better_picky, with the rule of experiments/ms2_analyze.py} The target group's welfare moves little even when reach is high, because the video displaces something the user also liked from the top-10: at a 10\% collective the target group gains 0.023 (MF), 0.031 (two-tower) and 0.014 (LightGCN). Someone else pays, and who depends on whether the platform may re-recommend a video the user has already interacted with. If it may (the shown protocol), members are recommended the video they promoted and lose 0.061 (MF), 0.085 (two-tower) and 0.028 (LightGCN), while non-members lose 0.009, 0.021 and 0.003. If it hides seen videos (the hidden protocol), members lose almost nothing (0.002 for MF) and the cost falls on bystanders, who are shown a video they did not ask for. SASRec is the exception, since its collective raises everyone's welfare slightly (Figure~\ref{fig:whopays}, Appendix~\ref{app:figs}). \src{results/final_defense/final_defense_v1/game/summary.md; results/final_defense/final_defense_v1/analysis/summary.md}
 \begin{figure}[h]\centering
   \includegraphics[width=0.9\linewidth]{fig_fans_vs_bystanders.pdf}
   \caption{Share of target users and of bystanders shown the promoted video in their top-10, against collective size, KuaiRec, random collective with ten interactions per member. Under MF and SASRec bystanders are exposed as much as the target group or more. \protect\src{figures/fig_fans_vs_bystanders.pdf; slide 8 (Kaijie); plotting script not in repository}}
   \label{fig:bystanders}
-\end{figure}
-\begin{figure}[h]\centering
-  \includegraphics[width=\linewidth]{final_participation_game/fig_who_pays.pdf}
-  \caption{Welfare change of members and non-members against collective size, synthetic worlds and KuaiRec, architecture sweep (random collective, ten interactions per member, seen videos hidden). \protect\src{results/final_participation_game/fig_who_pays.pdf}}
 \end{figure}
 
 \subsection{The participation game}
@@ -253,14 +246,10 @@ No strict Pareto improvement occurred in any KuaiRec run of the architecture, st
 % 38e / 9e / 19e (slide 13) are not in the repository and are NOT used anywhere in the report.
 % If Kaijie later adds the script, 5.7 may add reach-based numbers, introduced with "with B
 % measured as reach rather than welfare"; never put the two kinds in one sentence without that.
-We solve the game on the measured payoffs of the final defense grid (KuaiRec, MF at its tuned regularization, 1,387 mainstream users, shown protocol, $e = 0$). At a 10\% collective a member loses $c = -0.061$, a non-member $n = -0.009$, and the target group gains $b = +0.023$ per user. One more member would need $\lambda_{\mathrm{ind}} = 19.7$, that is, to value a target user's welfare at twenty times their own; the majority as a team would already want the collective at $\lambda_{\mathrm{team}} = 0.026$. The ratio of the two, about 750, is the free-riding gap. For $\lambda \le 1$ the only Nash equilibrium on the grid is non-participation, while from $\lambda = 0.1$ on the team optimum is the largest collective tested (20\%, reach 0.65), so the price of anarchy is the whole effect: at $\lambda = 1$ the majority's team payoff is 0.80 per user against 0 at the Nash outcome. The same pattern holds for LightGCN and two-tower; SASRec differs because its members do not lose. % Decision 2026-12-05: report uses these repository numbers; slide 9's 380e / 0.19e / 0.0026 are not used.
+We solve the game on the measured payoffs of the final defense grid (KuaiRec, MF at its tuned regularization, 1,387 mainstream users, shown protocol, $e = 0$). At a 10\% collective a member loses $c = -0.061$, a non-member $n = -0.009$, and the target group gains $b = +0.023$ per user. One more member would need $\lambda_{\mathrm{ind}} = 19.7$, that is, to value a target user's welfare at twenty times their own; the majority as a team would already want the collective at $\lambda_{\mathrm{team}} = 0.026$. The ratio of the two, about 750, is the free-riding gap. For $\lambda \le 1$ the only Nash equilibrium on the grid is non-participation, while from $\lambda = 0.1$ on the team optimum is the largest collective tested (20\%, reach 0.65), so the price of anarchy is the whole effect: at $\lambda = 1$ the majority's team payoff is 0.80 per user against 0 at the Nash outcome. The same pattern holds for LightGCN and two-tower; SASRec differs because its members do not lose (Figure~\ref{fig:game}, Appendix~\ref{app:figs}). % Decision 2026-12-05: report uses these repository numbers; slide 9's 380e / 0.19e / 0.0026 are not used.
 \src{results/final_defense/final_defense_v1/game/summary.md; game/price_of_anarchy.csv; results/final_participation_game/summary.md}\\
 Under the hidden protocol members lose less than non-members ($c = -0.0016$ against $n = -0.0090$ at 10\%), so without an effort cost a 20\% collective is an equilibrium, and from $\lambda = 1$ on so is nobody joining: the problem becomes coordination rather than free-riding. The advantage is small (0.007 at 10\%, 0.017 at 20\%), so a modest effort cost makes joining strictly dominated again. \src{results/final_defense/final_defense_v1/game/summary.md; game/equilibria.csv}\\
 Coordination does not change this: a strictly dominated action has probability zero in every correlated equilibrium, so no organizer's signal can induce participation. We checked the dynamics with regret matching on the hidden protocol (MF, $e = 0.03$, $\lambda = 1$): the largest gain from joining over all $k$ is $-0.010$, and the share joining falls to zero within 10--12 rounds in every seed. An organizer's recommendation to a designated 10\% changes nothing. A transfer does: the smallest payment that makes joining dominant is $r_{\min} = 0.037$, and paying $0.039$ to the designated members holds the 10\% collective for the whole run. Here $\lambda_{\mathrm{team}} = 0.015 < \lambda$, so the majority would want the collective it cannot sustain. \src{results/final_regret_matching/summary.md; experiments/final_regret_matching.py}
-\begin{figure}[h]\centering
-  \includegraphics[width=\linewidth]{final_defense/final_defense_v1/game/fig_game.pdf}
-  \caption{Left: change in own welfare for members and non-members at a 10\% collective, MF, LightGCN and two-tower; circles are the shown protocol and the other marker the hidden protocol. Right: altruism $\lambda$ needed by one more member alone and by the majority as a team, shown protocol, median over collective sizes. \protect\src{results/final_defense/final_defense_v1/game/fig_game.pdf}}
-\end{figure}
 
 \subsection{The platform as Stackelberg leader}
 \label{sec:platform}
@@ -275,20 +264,12 @@ Coordination does not change this: a strictly dominated action has probability z
 \begin{proposition}[Monotonicity in the threshold]
 Let $\tau$ be the spectral threshold of the truncated-SVD recommender, $c$ the collective size and $\eta$ the uprating strength. For $\tau > \sigma_1(R^*_{\min})$ and $0 < \eta < \kappa$, the condition of Corollary~3.1 of \citet{fedorova2025collective} holds if and only if $\tau^2 < g(c, \eta)$, where $g(c,\eta) = \min\{\sigma^2,\ \eta^2 c + \|R^*_{i^*}\|^2\} - \eta\sqrt{\bar n}\,\mathrm{AV}(U_{\mathrm{coll}})$ does not depend on $\tau$. Hence the set of $(c, \eta)$ that satisfy the sufficient condition is nested and shrinks as $\tau$ grows, the smallest collective size it admits is non-decreasing in $\tau$, the largest uprating strength is non-increasing, and the window is empty for $\tau^2 \ge \sup g$. A platform that raises its threshold never lowers the collective size the sufficient condition requires. \src{results/ms4_theory/summary.md; src/carec/theory.py}
 \end{proposition}
-On the clean block world the sufficient window is $[4\%, 68\%]$ at the lowest threshold tested, narrows to $[25\%, 26\%]$ and then closes as $\tau$ rises; the windows are nested at every step of the grid. The smallest collective size that gives a Pareto success in simulation rises from 2\% to 16\% over the same grid and never decreases from one $\tau$ to the next. \src{results/ms4_theory/summary.md}
-\begin{figure}[h]\centering
-  \includegraphics[width=0.7\linewidth]{ms4_theory/figures/fig_tau_alpha.pdf}
-  \caption{Sufficient window of Corollary~3.1 and the simulated minimum Pareto-successful collective size against the spectral threshold $\tau$, clean block world, 5 seeds. \protect\src{results/ms4_theory/figures/fig_tau_alpha.pdf}}
-\end{figure}
-On KuaiRec we swept two families of defense for four models. One is L2 strength at the model's tuned level and one level above and below it. The other is an observable repeat filter that keeps at most one or two interactions per user--video pair before training. The strongest L2 level is the most accurate setting for every model on held-out nDCG@20 (MF 0.36 against 0.25 at the tuned level, LightGCN 0.41 against 0.36, two-tower 0.148 against 0.133, SASRec 0.046 against 0.020), and it drives the collective's reach to exactly zero at every size for MF and LightGCN. SASRec is stopped instead by the one-per-pair repeat filter, which also leaves reach at zero at every size. Two-tower survives every defense, and at the strongest L2 a 10\% collective still reaches 0.83 of the target group. In the Stackelberg game where the platform maximizes accuracy, it chooses the strongest L2 for MF and LightGCN, the strongest L2 or the one-per-pair filter for SASRec, and for two-tower the one-per-pair filter when the majority coordinates, where a 20\% collective still reaches 0.78 of the target group. A naive platform that picks the most accurate honest setting chooses the strongest L2 for all four models, and for every model but two-tower the collective's reach stays near zero either way. The platform need not know the collective exists. \src{results/final_defense/final_defense_v1/analysis/summary.md; results/final_defense/final_defense_v1/game/summary.md; game/stackelberg.csv}
+On the clean block world the sufficient window is $[4\%, 68\%]$ at the lowest threshold tested, narrows to $[25\%, 26\%]$ and then closes as $\tau$ rises; the windows are nested at every step of the grid. The smallest collective size that gives a Pareto success in simulation rises from 2\% to 16\% over the same grid and never decreases from one $\tau$ to the next (Figure~\ref{fig:tau}, Appendix~\ref{app:figs}). \src{results/ms4_theory/summary.md}
+On KuaiRec we swept two families of defense for four models. One is L2 strength at the model's tuned level and one level above and below it. The other is an observable repeat filter that keeps at most one or two interactions per user--video pair before training. The strongest L2 level is the most accurate setting for every model on held-out nDCG@20 (MF 0.36 against 0.25 at the tuned level, LightGCN 0.41 against 0.36, two-tower 0.148 against 0.133, SASRec 0.046 against 0.020), and it drives the collective's reach to exactly zero at every size for MF and LightGCN. SASRec is stopped instead by the one-per-pair repeat filter, which also leaves reach at zero at every size (Figure~\ref{fig:filter}, Appendix~\ref{app:figs}). Two-tower survives every defense, and at the strongest L2 a 10\% collective still reaches 0.83 of the target group. In the Stackelberg game where the platform maximizes accuracy, it chooses the strongest L2 for MF and LightGCN, the strongest L2 or the one-per-pair filter for SASRec, and for two-tower the one-per-pair filter when the majority coordinates, where a 20\% collective still reaches 0.78 of the target group. A naive platform that picks the most accurate honest setting chooses the strongest L2 for all four models, and for every model but two-tower the collective's reach stays near zero either way. The platform need not know the collective exists. \src{results/final_defense/final_defense_v1/analysis/summary.md; results/final_defense/final_defense_v1/game/summary.md; game/stackelberg.csv}
 \begin{figure}[h]\centering
   \includegraphics[width=0.9\linewidth]{fig_platform_l2.pdf}
   \caption{The platform's L2 choice, KuaiRec. (a) Held-out nDCG@20 without a collective, relative to the weak level. (b) Share of the target group reached by a 20\% collective. The most accurate level neutralizes every model but two-tower. \protect\src{figures/fig_platform_l2.pdf; slide 12 (Kaijie); numbers: results/final_defense/final_defense_v1/analysis/summary.md; plotting script not in repository}}
   \label{fig:l2}
-\end{figure}
-\begin{figure}[h]\centering
-  \includegraphics[width=\linewidth]{final_defense/final_defense_v1/analysis/fig_filter_exposure.pdf}
-  \caption{Target-group reach against collective size under no filter and the two repeat caps, four models, KuaiRec. \protect\src{results/final_defense/final_defense_v1/analysis/fig_filter_exposure.pdf}}
 \end{figure}
 
 \subsection{Generative retrieval induces a threshold public good}
@@ -299,7 +280,7 @@ On KuaiRec we swept two families of defense for four models. One is L2 strength 
 % CHECK: may say "each member matters more"; may not say "participation becomes rational". 9e is
 % still far above any plausible lambda. Reach-based B: see CHECK in 5.5.
 TIGER scores a video by the summed log-probability of the codes in its semantic ID. The collective's interactions raise the model's log-probability for the target smoothly: by 1.3 at a 1\% collective, 2.9 at 5\%, 3.8 at 10\% and 4.6 at 20\%. Reach does not follow: it is exactly zero at 1, 5 and 10\%, 0.004 at 12\%, 0.03 at 14\%, 0.11 at 16\%, 0.18 at 18\% and 0.30 at 20\%, so reach has the shape of a threshold public good. Below the threshold a member pays (own welfare $-0.011$ at 1\%) for no reach. Above it reach rises faster than under the smooth models, which lowers the altruism a marginal member needs. But reaching 0.30 takes a 20\% collective, about three times what MF or LightGCN need and at least twenty times what two-tower needs, and nobody inside it is better off. % Decision 2026-12-05: slide 13's reach-based thresholds (38e / 9e / 19e) are not in the repository and are stated in words only.
-\src{results/final_tiger/analysis/summary.md; results/final_tiger/analysis/effects.csv}\\
+\src{results/final_tiger/analysis/summary.md; results/final_tiger/analysis/effects.csv}
 \begin{figure}[h]\centering
   \includegraphics[width=0.9\linewidth]{fig_tiger_threshold.pdf}
   \caption{TIGER against the smooth models on KuaiRec. (a) Share of the target group reached. (b) Increase in TIGER's log-probability for the target. Reach stays at zero up to 10\% while the log-probability rises steadily. \protect\src{figures/fig_tiger_threshold.pdf; slide 13 (Kaijie); numbers: results/final_tiger/analysis/effects.csv; plotting script not in repository}}
@@ -315,7 +296,7 @@ Read together, the findings say that the paper's mechanism is real but condition
 
 The paper's Pareto window exists on its clean block worlds, where the learned models already serve the niche group. The suppression, and with it the member cost, appears once niche users also watch mainstream content, as on KuaiRec. The theory of Section~\ref{sec:platform} says a higher spectral threshold never lowers the collective size needed, and the experiment says the strongest regularization is also the most accurate, so the platform's own objective pushes it to the defensive setting.
 
-The platform is a Stackelberg leader that commits to a recommender and a regularization level, and Section~\ref{sec:platform} shows that for MF and LightGCN its best commitment is the one it would make anyway, so the follower's threat changes nothing. The collective exploits the learner's best response to data, the mechanism of algorithmic collective action, and Section~\ref{sec:arch} shows how much that response depends on the loss. The target group's gain is a public good, and Section~\ref{sec:participation} finds a free-riding problem whose price of anarchy equals the entire gain, with the team optimum and the Nash outcome as far apart as the grid allows. A correlation device cannot help because joining is strictly dominated once it carries a modest effort cost, so the only mechanism that works is one that changes payoffs, a transfer. No-regret dynamics confirm what the equilibrium analysis says, converging to coarse correlated equilibria in which nobody joins. Section~\ref{sec:tiger} adds the one case where the public good is threshold-shaped, which makes each member matter more near the threshold without making members better off.
+The platform is a Stackelberg leader that commits to a recommender and a regularization level, and Section~\ref{sec:platform} shows that for MF and LightGCN its best commitment is the one it would make anyway, so the follower's threat changes nothing. The collective exploits the learner's best response to data, the mechanism of algorithmic collective action, and Section~\ref{sec:arch} shows how much that response depends on the loss. The target group's gain is a public good, and Section~\ref{sec:participation} finds a free-riding problem whose price of anarchy equals the entire gain, with the team optimum and the Nash outcome as far apart as the grid allows. A correlation device cannot help because joining is strictly dominated once it carries a modest effort cost, so the only mechanism that works is one that changes payoffs, a transfer. Section~\ref{sec:tiger} adds the one case where the public good is threshold-shaped, which makes each member matter more near the threshold without making members better off.
 
 \subsection{Limitations}
 \begin{itemize}
@@ -338,42 +319,96 @@ A collective of mainstream users can push a niche item to the people who want it
 % Written from the repository's git history (authors of src/, experiments/, configs/, results/);
 % each member should correct their own line. Slide and report authorship is not in git.
 \begin{itemize}
-  \item \textbf{Kaijie Zhang}: the simulator package \texttt{src/carec} (synthetic, Goodreads and KuaiRec loaders; truncated-SVD, MF, LightGCN, two-tower and SASRec recommenders; welfare and theory modules); MS1 reproduction of the paper's theory, algorithm and Goodreads experiment; the MS2 architecture sweep on the synthetic worlds and KuaiRec with the two-tower logQ ablations; the final defense, participation-game, TIGER, prefix-neighbourhood and regret-matching experiments and their analyses; the figures on slides 5, 8, 9, 12 and 13.
+  \item \textbf{Kaijie Zhang}: the simulator package \texttt{src/carec} (synthetic, Goodreads and KuaiRec loaders; truncated-SVD, MF, LightGCN, two-tower and SASRec recommenders; welfare and theory modules); MS1 reproduction of the paper's theory, algorithm and Goodreads experiment; the MS2 architecture sweep on the synthetic worlds and KuaiRec with the two-tower logQ ablations; the final defense, participation-game, TIGER, prefix-neighbourhood and regret-matching experiments and their analyses.
   \item \textbf{Yikai Zhang}: the MS3 protocol (\texttt{configs/ms3\_protocol.md}) and its seed-controlled position and fixed-budget multi-item experiments, quality checks, summaries and exports; the KuaiRec preparation script; SASRec validation and the TIGER feasibility pilot; the code-only MS3 release and the MS4 handoff document.
-  \item \textbf{Chris Chen}: the MS4 theory (monotonicity of the sufficient window in $\tau$, \texttt{experiments/ms4\_theory.py} and tests); the first defense experiment on KuaiRec with its analysis and Stackelberg table; the rented-GPU infrastructure used for the defense experiments.
+  \item \textbf{Chris Chen}: the MS4 theory (monotonicity of the sufficient window in $\tau$, \texttt{experiments/ms4\_theory.py} and tests); the first KuaiRec defense experiment, its analysis and Stackelberg table, and the rented GPU it ran on.
   \item \textbf{Steven Ge}: the presentation deck and talk; the final report.
 \end{itemize}
 
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ---------------------------------------------------------------------------
+\clearpage
 \section*{AI usage statement}
+% Source: AI_STATEMENT.md in the repository root (each member wrote their own part). The tools
+% table there is not reproduced; each member's tools are named in their part.
+Following the ICLR 2027 policy for authors, each member states which AI tools they used, for which tasks, and how the work was checked. All authors take full responsibility for the content of this report.
+
+\subsection*{Chris Chen: MS4, strategic platform (Nov 29 -- Dec 1, 2026)}
+
+\textbf{Tools.} Claude Code 2.1.33x (Anthropic CLI agent), model Claude Opus 5.5 (\texttt{claude-opus-5-5}).
+
+\textbf{What Chris did.}
+\begin{itemize}
+  \item \textbf{Experiment design.} Chris set the research questions for MS4 and made every design decision: dropping TIGER and semantic-ID spillover from MS4; simplifying the theory to hard truncated SVD, the clean world, Pareto success as the outcome, a stratified collective, $\eta \le \kappa$ and 5 seeds; the GPU experiment (KuaiRec target 0; MF, two-tower, LightGCN and SASRec; 3 L2 levels per model; honest vs.\ 1\% vs.\ 5\%; 5 seeds, 180 fits); and leaving out the SASRec end-insertion arm and a stronger two-tower L2 grid after the first results.
+  \item \textbf{Brainstorming.} Chris worked out how MS4 builds on MS3 and how to read the platform--collective game. Claude Code served as a sounding board: it summarized the proposal's MS4 requirements, listed design options with their trade-offs and estimated compute cost. Chris chose among those options and simplified the design further than Claude Code first proposed.
+  \item \textbf{Compute.} Chris chose, rented and paid for the GPU (one NVIDIA H100 80\,GB on vast.ai), gave Claude Code SSH access with a dedicated key, and released the machine after the results were copied home.
+  \item \textbf{Results and report.} Chris checked the MS4 results, wrote the MS4 material of the report and sketched its figures.
+\end{itemize}
+
+\textbf{What Claude Code did.}
+\begin{itemize}
+  \item \textbf{Code generation.} Claude Code wrote all MS4 code from Chris's design, reusing the MS1--MS3 code unchanged: the $\tau \times \alpha$ theory sweep with automated nesting and monotonicity checks (\texttt{experiments/ms4\_theory.py}); the 180-fit defense experiment with a task manifest, file-locked workers, skip/resume and a protocol-hash guard (\texttt{experiments/ms4\_run.py}); a one-command setup script for the rented GPU (\texttt{examples/ms4\_rented\_gpu.sh}); the analysis of paired gains, the collective's best response and the platform's Stackelberg choice (\texttt{experiments/ms4\_analyze.py}); unit tests for all three scripts; and the MS4 section of the README.
+  \item \textbf{Debugging.} It fixed problems in its own code and setup, for example saving honest utilities as float64 so that the $10^{-9}$ tie tolerance in the Pareto counts holds, reverting a class it had added to \texttt{src/carec} that would have changed the MS3 source fingerprint, and fixing SSH and shell-quoting problems.
+  \item \textbf{Running and monitoring.} Over SSH it deployed the code with \texttt{git archive} (no repository credentials on the machine), ran the setup and smoke test, launched 4 detached workers on one H100, monitored progress until all 180 fits finished, and copied the results back and checked the copy was complete.
+  \item \textbf{Analysis and writing.} It ran the theory and analysis scripts, which produced the MS4 summaries and figures, and drafted the README results paragraph and a written interpretation. It did not write the MS4 report material: Chris wrote it and decided what to report, including the limitations.
+  \item \textbf{Proofreading.} It fixed grammar and clarity in the MS4 report material without changing its content, and checked the quality of the MS4 figures.
+\end{itemize}
+
+\textbf{Checks.} Automated, run by Claude Code with Chris seeing the outputs: the MS4 unit tests pass; the theory script's own checks pass (feasible sets nested in $\tau$ in 45/45 cases, minimum $\alpha$ never decreasing); the smoke test ran all four models before the full run; one protocol hash covers the whole run; 180/180 runs have their completion marker; the MS3 source fingerprint is unchanged. By hand: Chris checked the MS4 results before writing. Not independently checked: the per-user outputs were produced and read only by the scripts, nobody re-derived any number outside the scripts, and the SASRec result in which members and welfare both rise is not explained.
+
+\subsection*{Kaijie Zhang: MS1, MS2 and final supplementary experiments (Nov -- Dec 2026)}
+
+\textbf{Tools.} Claude Code 2.1.33x, model Claude Opus 5.5.
+
+\textbf{What Kaijie did.} Kaijie set the research questions and made the design decisions for each phase.
+\begin{itemize}
+  \item \textbf{MS1.} Kaijie reproduced the truncated-SVD results of \citet{fedorova2025collective} on synthetic data and compared ways of forming the collective. He found that the theoretical guarantee is much narrower than the range where the collective actually succeeds, and that a collective drawn from a single taste group can have its effect absorbed by the model. He also redid the paper's Goodreads experiment.
+  \item \textbf{MS2.} Kaijie replaced the SVD recommender with four learned recommenders and kept everything else fixed. He varied the collective's size and makeup on synthetic data and on KuaiRec, defined the success criterion and designed the ablation of the two-tower model.
+  \item \textbf{Final phase.} Kaijie designed five analyses: platform defenses at different collective sizes; the participation game (free-riding, coordination, who pays); the platform--collective game and its equilibria; a generative recommender; and the probe of why the two-tower model responds differently.
+\end{itemize}
+Kaijie also chose the follow-up experiments and reviewed the results. He caught logic errors in the analysis, such as how members' costs were counted in the coordination-game argument.
+
+\textbf{What Claude Code did.}
+\begin{itemize}
+  \item \textbf{Code generation.} Claude Code wrote the code for Kaijie's designs: for MS1 the simulation pipeline and the paper's theoretical conditions, and a conversion of the authors' Goodreads notebook, checked against the original result; for MS2 training and evaluation of the four learned recommenders, including tuning and sanity checks; for the final phase the experiment and analysis scripts, which resume interrupted runs and keep results from different code versions apart; and unit tests for the simulation code.
+  \item \textbf{Running and monitoring.} Claude Code launched the experiments, tracked their progress, resumed interrupted runs and checked that all results were complete before analysis.
+\end{itemize}
 
 \subsection*{Yikai Zhang: MS3, collective strategies and externalities (Nov -- Dec 2026)}
 
 \textbf{Tools.} OpenAI Codex.
 
 \textbf{What Yikai did.} Yikai led MS3, building on the models and experimental pipeline from MS1 and MS2.
-
 \begin{itemize}
-\item
-  \textbf{Experiment scope and priorities.} Yikai directed the work toward understanding how the collective should act and who is affected. The experiments compared concentrating interactions on one target versus spreading them across multiple items, and placing interactions at different positions in a user's history. They also evaluated effects on participants, target users, and non-participants.
-\item
-  \textbf{Compute and execution decisions.} Yikai provided access to Harvard FASRC and directed the experiment schedule. He prioritized the main MS3 experiments, requested longer GPU allocations to reduce repeated queuing, and decided to proceed with the completed results without making the TIGER extension a dependency.
-\item
-  \textbf{Investigation and interpretation.} Yikai questioned unexpectedly weak TIGER results and requested checks of the implementation and evaluation before interpreting them. He reviewed the main findings through discussions of the experimental setup, metrics, and plots, focusing on what the results meant for users.
-\item
-  \textbf{Team coordination and presentation.} Yikai coordinated the MS4 handoff, clarified whether teammates needed model weights or reproducible code and results, and requested that the summary tables and figures be committed. He also developed and refined the presentation explanations, including concrete examples to explain recommendation spillovers and the participation problem.
+  \item \textbf{Experiment scope and priorities.} Yikai directed the work toward understanding how the collective should act and who is affected. The experiments compared concentrating interactions on one target with spreading them across several items, and placing interactions at different positions in a user's history. They also evaluated effects on participants, target users and non-participants.
+  \item \textbf{Compute and execution decisions.} Yikai provided access to Harvard FASRC and directed the experiment schedule. He prioritized the main MS3 experiments, requested longer GPU allocations to reduce repeated queuing, and decided to proceed with the completed results without making the TIGER extension a dependency.
+  \item \textbf{Investigation and interpretation.} Yikai questioned unexpectedly weak TIGER results and requested checks of the implementation and evaluation before interpreting them. He reviewed the main findings through discussions of the experimental setup, metrics and plots, focusing on what the results meant for users.
+  \item \textbf{Team coordination and presentation.} Yikai coordinated the MS4 handoff, clarified whether teammates needed model weights or reproducible code and results, and requested that the summary tables and figures be committed. He also developed and refined the presentation explanations, including concrete examples of recommendation spillovers and the participation problem.
 \end{itemize}
 
 \textbf{What Codex did.}
-
 \begin{itemize}
-\item
-  \textbf{Code generation.} Codex helped implement and debug the MS3 experiment, evaluation, and plotting scripts, and assisted with documentation and speaker-note drafts.
-\item
-  \textbf{Running and monitoring.} Codex prepared the FASRC environment, launched and monitored experiments, resumed interrupted runs, and organized the outputs for analysis and the MS4 handoff.
+  \item \textbf{Code generation.} Codex helped implement and debug the MS3 experiment, evaluation and plotting scripts, and assisted with documentation and speaker-note drafts.
+  \item \textbf{Running and monitoring.} Codex prepared the FASRC environment, launched and monitored experiments, resumed interrupted runs, and organized the outputs for analysis and the MS4 handoff.
 \end{itemize}
 
-\bibliographystyle{plainnat}
-\bibliography{references}
+\subsection*{Steven Ge: presentation and report (Nov 30 -- Dec 13, 2026)}
+% Steven: check this part; it is written from the repository history and the drafting sessions.
+
+\textbf{Tools.} Claude Code (Claude desktop app), model Claude Opus 5.5.
+
+\textbf{What Steven did.} Steven decided the storyline of the talk and the report and which results go in the main text and which in the appendix. He decided that the report states only numbers traceable to files under \texttt{results/}, so numbers that appeared on slides but are not in the repository are not used. He edited the slides and speaker notes with the team, assembled the members' sections and contributions, and reviewed the final text.
+
+\textbf{What Claude Code did.}
+\begin{itemize}
+  \item \textbf{Slides.} Built the presentation deck from the team's edited slide file and drafted speaker notes, which the team then edited.
+  \item \textbf{Report drafting.} Generated the report skeleton from the repository's results files, drafted the abstract, introduction, discussion and conclusion and the summaries of results sections for the owners to revise, converted the members' AI statements into this section, and fitted the main text to the page limit.
+  \item \textbf{Consistency checks.} Traced each number in the report to a results file (recorded next to each claim in the \LaTeX{} source) and checked numbers added by teammates against those files.
+\end{itemize}
+
+\textbf{Checks.} In the \LaTeX{} source every claim in the main text names the results file it comes from, and figures are loaded from \texttt{results/} unchanged. Steven read the text against those files, and the report compiles with no undefined references or citations.
 
 % ---------------------------------------------------------------------------
 \appendix
@@ -610,6 +645,32 @@ The configuration files under \texttt{configs/} are the protocol record; this se
 
 \clearpage
 \section{Additional figures}
+\label{app:figs}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{ms1/figures/fig_success_window_vs_alpha.pdf}
+  \caption{Share of the uprating grid that gives a Pareto success against the collective fraction, on the paper's toy matrix and three synthetic worlds; lines are collective compositions. \protect\src{results/ms1/figures/fig_success_window_vs_alpha.pdf}}
+  \label{fig:ms1window}
+\end{figure}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{final_participation_game/fig_who_pays.pdf}
+  \caption{Welfare change of members and non-members against collective size, synthetic worlds and KuaiRec, architecture sweep (random collective, ten interactions per member, seen videos hidden). \protect\src{results/final_participation_game/fig_who_pays.pdf}}
+  \label{fig:whopays}
+\end{figure}
+\begin{figure}[h]\centering
+  \includegraphics[width=0.7\linewidth]{ms4_theory/figures/fig_tau_alpha.pdf}
+  \caption{Sufficient window of Corollary~3.1 and the simulated minimum Pareto-successful collective size against the spectral threshold $\tau$, clean block world, 5 seeds. \protect\src{results/ms4_theory/figures/fig_tau_alpha.pdf}}
+  \label{fig:tau}
+\end{figure}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{final_defense/final_defense_v1/analysis/fig_filter_exposure.pdf}
+  \caption{Target-group reach against collective size under no filter and the two repeat caps, four models, KuaiRec. \protect\src{results/final_defense/final_defense_v1/analysis/fig_filter_exposure.pdf}}
+  \label{fig:filter}
+\end{figure}
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{final_defense/final_defense_v1/game/fig_game.pdf}
+  \caption{Left: change in own welfare for members and non-members at a 10\% collective, MF, LightGCN and two-tower; circles are the shown protocol and the other marker the hidden protocol. Right: altruism $\lambda$ needed by one more member alone and by the majority as a team, shown protocol, median over collective sizes. \protect\src{results/final_defense/final_defense_v1/game/fig_game.pdf}}
+  \label{fig:game}
+\end{figure}
 % OWNER: Steven; all figures are loaded from results/ unchanged.
 \begin{figure}[h]\centering
   \includegraphics[width=\linewidth]{ms2/figures/curves_kuairec_heavy.pdf}

@@ -1,13 +1,5 @@
 # AI usage statement
 
-## Tools
-
-| Tool | Version | Used by | Used for |
-|---|---|---|---|
-| Claude Code (Anthropic CLI agent) | 2.1.33x, model Claude Opus 5.5 (`claude-opus-5-5`) | Chris Chen (MS4) | code generation and debugging, running and monitoring the GPU experiment, analysis scripts, first drafts of result summaries, proofreading the MS4 report section, checking figure quality |
-| OpenAI Codex | — | Yikai Zhang (MS3) | code generation and debugging, running and monitoring experiments |
-| _TODO: teammates add their tools_ | | | |
-
 ## Chris Chen: MS4, strategic platform (Nov 29 – Dec 1, 2026)
 
 ### What Chris did
@@ -115,9 +107,15 @@ Kaijie also chose the follow-up experiments and reviewed the results. He caught 
 - **Code generation.** Codex helped implement and debug the MS3 experiment, evaluation, and plotting scripts, and assisted with documentation and speaker-note drafts.
 - **Running and monitoring.** Codex prepared the FASRC environment, launched and monitored experiments, resumed interrupted runs, and organized the outputs for analysis and the MS4 handoff.
 
-## Other members and phases
+## Steven Ge: presentation and report (Nov 30 – Dec 13, 2026)
 
-_TODO for each teammate: tools and versions, what they were used for (code, experiment design, figure scripts, literature search, proofreading), and what was checked by hand._
+**Tools.** Claude Code (Claude desktop app), model Claude Opus 5.5.
 
-- Slides: the deck skeleton and speaker notes were drafted with Claude Code and then edited by the team. _TODO: confirm._
-- Report: the skeleton was generated with Claude Code from the repository's results files. Every number in the report should trace to a file under `results/`. _TODO: confirm._
+**What Steven did.** Steven decided the storyline of the talk and the report and which results go in the main text and which in the appendix. He decided that the report states only numbers traceable to files under `results/`, so numbers that appeared on slides but are not in the repository are not used. He edited the slides and speaker notes with the team, assembled the members' sections and contributions, and reviewed the final text.
+
+**What Claude Code did.**
+- **Slides.** Built the presentation deck from the team's edited slide file and drafted speaker notes, which the team then edited.
+- **Report drafting.** Generated the report skeleton from the repository's results files, drafted the abstract, introduction, discussion and conclusion and the summaries of results sections for the owners to revise, converted the members' AI statements into the report's AI usage section, and fitted the main text to the page limit.
+- **Consistency checks.** Traced each number in the report to a results file (recorded next to each claim in the LaTeX source) and checked numbers added by teammates against those files.
+
+**Checks.** In the LaTeX source every claim in the main text names the results file it comes from, and figures are loaded from `results/` unchanged. Steven read the text against those files, and the report compiles with no undefined references or citations.
