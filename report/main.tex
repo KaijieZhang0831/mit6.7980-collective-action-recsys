@@ -7,7 +7,6 @@
 %   \src{...}      grey monospace: where in results/ the number or figure comes from
 %   % OWNER: name  who drafts this section
 %   % CLAIM:  the one sentence a results section must establish; later sections rest on it
-%   % CHECK:  something that must agree with another section (both owners check)
 %
 % STORYLINE (the argument every section is a step in; do not state a later step's
 % conclusion in an earlier section):
@@ -127,8 +126,6 @@ Users $U$ and items $I$ have a true preference matrix $R^*$, known to the analys
 \end{itemize}
 
 \subsection{Payoffs and equilibrium concepts}
-% CHECK: this is the only payoff in the paper. Sections 5.5 and 5.7 both derive the participation
-% condition lambda*dB > e + (n - c) from it and must not restate a different one.
 A mainstream user $u$ who joins a collective that then has $k{+}1$ members gets
 \[
 u_u(\text{join}) = c - e + \lambda\, B(k{+}1), \qquad u_u(\text{stay out}) = n + \lambda\, B(k),
@@ -139,9 +136,6 @@ Solution concepts. The platform moves first and anticipates the collective's bes
 
 
 \subsection{Welfare and success criteria}
-% CHECK: one success criterion and one Pareto test for the whole paper. "Reach" in 5.7 is the same
-% quantity as Success here (share of the target group reached); do not introduce a second criterion.
-% The Pareto count (0/540 MS3, 0/120 MS4, 0/N final) is stated once, in 5.4; later sections cite it.
 \begin{definition}[Success] The niche item enters the top-10 of at least half of the target group, the gain over the honest model exceeds the larger of the run-to-run noise floor and 0.1, and the non-member majority loses no more than its own noise floor. In the final experiments we report \emph{reach}, the share of the target group with $i^*$ in its top-10, without the threshold. \src{add_success in experiments/ms2_analyze.py}
 \end{definition}
 \begin{definition}[Pareto improvement] No user's true-preference welfare is lower than under the honest model trained with the same seed, and at least one target user's is higher. Welfare is true-utility DCG@10 divided by the ideal DCG, with the honest model's seen-item mask held fixed across strategies so that the comparison is on the same candidate set. The test is run per training seed and reported as a count out of the seeds. \src{pareto_strict in experiments/ms2_analyze.py; experiments/ms3_suite.py}
@@ -191,10 +185,6 @@ On the paper's toy matrix the sufficient window of Corollary~3.1 is $[0.772, 1.0
 % OWNER: Kaijie
 % CLAIM: whether a collective can move the model depends on the architecture, and the reason is
 % the popularity correction in the loss.
-% CHECK: on the paper's clean block worlds the learned models already serve the niche group, so
-% there is nothing to fix there; the suppression (and the member cost in 5.4) appears once niche
-% users also watch mainstream content. This is why the paper's Pareto window and our 0/N do not
-% contradict each other; say it here, Steven repeats it in the discussion.
 On KuaiRec, with heavy (most active) members, the share of the target group that gets the video (reach) is half at a 1\% collective for two-tower, half at 10--20\% for MF and LightGCN, and a fifth at 20\% for SASRec (Table~\ref{tab:defense}). In the broader architecture sweep, truncated SVD meets the success criterion only with a 10\% heavy, 30\% taste-concentrated or 75\% random collective, and SASRec only at 20\% or more. \src{results/final_defense/final_defense_v1/analysis/summary.md; results/ms2/summary.md}
 \begin{figure}[h]\centering
   \includegraphics[width=0.9\linewidth]{fig_reach_vs_size_by_model.pdf}
@@ -210,8 +200,6 @@ On KuaiRec, with heavy (most active) members, the share of the target group that
 \label{sec:strategy}
 % OWNER: Calvin (Yikai)
 % CLAIM: who joins and where they spend their interactions changes the outcome more than how many join.
-% CHECK: 5.5's participation game uses random composition; the concentrated/heavy result here
-% changes B(k) but not the sign of c - n. 5.5 says so in one clause.
 \emph{Composition.} In the architecture sweep on KuaiRec, random, stratified and light collectives never meet the success criterion for MF or LightGCN, while heavy and taste-concentrated collectives do from 10\%, and under two-tower from 1\%. Within a cell the outcome tracks the members' training weight: the Spearman correlation between a collective's mean activity and the target group's hit rate is 0.84 for MF, 0.80 for SVD, 0.57 for LightGCN, 0.50 for two-tower and 0.16 for SASRec. Activity, embedding proximity to the target group and category overlap are collinear ($\rho \ge 0.86$), so the sweep cannot separate them. \src{results/ms2/summary.md; results/ms2_kuairec_overlap/summary.md}\\
 \emph{Allocation.} With a fixed budget of six interactions per member, spending all six on the target beats two each on the target and two related items. On target~0 at 5\%, the target's exposure gain falls from 0.22 to 0.09--0.10 for MF and from 0.24 to 0.14 for LightGCN when the budget is split, whether the companions are category-related or popularity-matched controls, and the target group's welfare gain turns negative. The paired contrasts agree on all three targets: splitting the budget lowers the target's exposure gain on every target for MF ($-0.12$ to $-0.22$), LightGCN ($-0.10$ to $-0.21$) and two-tower ($-0.10$ to $-0.17$), with 95\% intervals that exclude zero in all nine cases, and the companions' own group is not better off than under the single-item strategy (related-minus-single welfare between $-0.060$ and $+0.007$). Category-related companions do beat popularity-matched ones for the companions' group ($+0.006$ to $+0.054$), so the choice of companions matters to the companions and not to the target. SASRec is unaffected by allocation, and every exposure contrast is exactly zero. \src{results/ms3/exports/paired_contrasts.csv; results/ms3/full_v1/summary.md; results/ms3/figures/multi_item_alpha05.png}\\
 \emph{Timing.} For SASRec, only interactions placed at the end of a member's history move the model. On KuaiRec at 5\%, end-of-history placement raises the target's exposure by 0.10, 0.26 and 0.18 on the three targets (intervals include zero), while start and random placement give exactly zero on all three. On the synthetic niche world start and random placement lower the target group's exposure and welfare. \src{results/ms3/full_v1/summary.md; results/ms3/figures/position_kuairec.png}\\
@@ -222,8 +210,6 @@ On KuaiRec, with heavy (most active) members, the share of the target group that
 % OWNER: Calvin (Yikai) with Kaijie's final_defense numbers
 % CLAIM (hinge of the paper): nobody-loses never happens; the question is who pays, and the answer
 % depends on a protocol choice (re-show or not). 5.5 and 5.6 rest on "members pay".
-% CHECK: two-tower does raise the target group's welfare at alpha = 5% (MS4) and is still not
-% Pareto because participants lose about 0.10. Say both: success yes, Pareto no.
 No strict Pareto improvement occurred in any KuaiRec run of the architecture, strategy or defense experiments, and in the final grid at least 236 users are worse off in every run. \src{results/final_defense/final_defense_v1/runs/*_act.json, fields primary.n_worse and primary.n_better_picky, with the rule of experiments/ms2_analyze.py} The target group's welfare moves little even when reach is high, because the video displaces something the user also liked from the top-10: at a 10\% collective the target group gains 0.023 (MF), 0.031 (two-tower) and 0.014 (LightGCN). Someone else pays, and who depends on whether the platform may re-recommend a video the user has already interacted with. If it may (the shown protocol), members are recommended the video they promoted and lose 0.061 (MF), 0.085 (two-tower) and 0.028 (LightGCN), while non-members lose 0.009, 0.021 and 0.003. If it hides seen videos (the hidden protocol), members lose almost nothing (0.002 for MF) and the cost falls on bystanders, who are shown a video they did not ask for. SASRec is the exception, since its collective raises everyone's welfare slightly (Figure~\ref{fig:whopays}, Appendix~\ref{app:figs}). \src{results/final_defense/final_defense_v1/game/summary.md; results/final_defense/final_defense_v1/analysis/summary.md}
 \begin{figure}[h]\centering
   \includegraphics[width=0.9\linewidth]{fig_fans_vs_bystanders.pdf}
@@ -236,16 +222,6 @@ No strict Pareto improvement occurred in any KuaiRec run of the architecture, st
 % OWNER: Kaijie (numbers) + Chris (equilibrium analysis)
 % CLAIM: given that members pay, no self-interested user joins, coordination cannot change that,
 % only a transfer can.
-% CHECK (protocol): this game is on the ``shown'' protocol, where a member is re-shown the item it
-% promoted, so members pay (the "shown" case of 5.4). State it in one clause or 5.4 and 5.5 look
-% inconsistent.
-% CHECK (composition): random composition; see 5.3.
-% CHECK (one B): B = the target group's total welfare gain, from
-% results/final_defense/final_defense_v1/game/summary.md (MF, tuned L2, shown, alpha = 10%):
-% lambda_ind = 19.7, lambda_team = 0.026. The slides' 380e / 0.19e (slide 9) and reach-based
-% 38e / 9e / 19e (slide 13) are not in the repository and are NOT used anywhere in the report.
-% If Kaijie later adds the script, 5.7 may add reach-based numbers, introduced with "with B
-% measured as reach rather than welfare"; never put the two kinds in one sentence without that.
 We solve the game on the measured payoffs of the final defense grid (KuaiRec, MF at its tuned regularization, 1,387 mainstream users, shown protocol, $e = 0$). At a 10\% collective a member loses $c = -0.061$, a non-member $n = -0.009$, and the target group gains $b = +0.023$ per user. One more member would need $\lambda_{\mathrm{ind}} = 19.7$, that is, to value a target user's welfare at twenty times their own; the majority as a team would already want the collective at $\lambda_{\mathrm{team}} = 0.026$. The ratio of the two, about 750, is the free-riding gap. For $\lambda \le 1$ the only Nash equilibrium on the grid is non-participation, while from $\lambda = 0.1$ on the team optimum is the largest collective tested (20\%, reach 0.65), so the price of anarchy is the whole effect: at $\lambda = 1$ the majority's team payoff is 0.80 per user against 0 at the Nash outcome. The same pattern holds for LightGCN and two-tower; SASRec differs because its members do not lose (Figure~\ref{fig:game}, Appendix~\ref{app:figs}). % Decision 2026-12-05: report uses these repository numbers; slide 9's 380e / 0.19e / 0.0026 are not used.
 \src{results/final_defense/final_defense_v1/game/summary.md; game/price_of_anarchy.csv; results/final_participation_game/summary.md}\\
 Under the hidden protocol members lose less than non-members ($c = -0.0016$ against $n = -0.0090$ at 10\%), so without an effort cost a 20\% collective is an equilibrium, and from $\lambda = 1$ on so is nobody joining: the problem becomes coordination rather than free-riding. The advantage is small (0.007 at 10\%, 0.017 at 20\%), so a modest effort cost makes joining strictly dominated again. \src{results/final_defense/final_defense_v1/game/summary.md; game/equilibria.csv}\\
@@ -255,12 +231,6 @@ Coordination does not change this: a strictly dominated action has probability z
 \label{sec:platform}
 % OWNER: Chris (theory) + Kaijie (final_defense experiment)
 % CLAIM: a platform that just maximizes accuracy is already at its best reply.
-% CHECK: "the platform does nothing special" is not "defenses do nothing" and not "immune":
-% strongest L2 neutralizes MF and LightGCN, the repeat filter stops SASRec, two-tower survives
-% (cf. 5.2). The theory (stronger tau raises the needed size) is the linear-model counterpart of
-% the same point, not a separate finding: the platform's own objective pushes it to the defensive
-% setting. SASRec "needs the most" (5.2) and "is stopped by a repeat filter" (here) are consistent:
-% it keys on the most recent interactions (5.3 timing).
 \begin{proposition}[Monotonicity in the threshold]
 Let $\tau$ be the spectral threshold of the truncated-SVD recommender, $c$ the collective size and $\eta$ the uprating strength. For $\tau > \sigma_1(R^*_{\min})$ and $0 < \eta < \kappa$, the condition of Corollary~3.1 of \citet{fedorova2025collective} holds if and only if $\tau^2 < g(c, \eta)$, where $g(c,\eta) = \min\{\sigma^2,\ \eta^2 c + \|R^*_{i^*}\|^2\} - \eta\sqrt{\bar n}\,\mathrm{AV}(U_{\mathrm{coll}})$ does not depend on $\tau$. Hence the set of $(c, \eta)$ that satisfy the sufficient condition is nested and shrinks as $\tau$ grows, the smallest collective size it admits is non-decreasing in $\tau$, the largest uprating strength is non-increasing, and the window is empty for $\tau^2 \ge \sup g$. A platform that raises its threshold never lowers the collective size the sufficient condition requires. \src{results/ms4_theory/summary.md; src/carec/theory.py}
 \end{proposition}
@@ -277,8 +247,6 @@ On KuaiRec we swept two families of defense for four models. One is L2 strength 
 % OWNER: Kaijie
 % CLAIM: generative retrieval makes the collective's effect all-or-nothing, so each member is
 % pivotal near the threshold, but the altruism needed is still an order of magnitude too high.
-% CHECK: may say "each member matters more"; may not say "participation becomes rational". 9e is
-% still far above any plausible lambda. Reach-based B: see CHECK in 5.5.
 TIGER scores a video by the summed log-probability of the codes in its semantic ID. The collective's interactions raise the model's log-probability for the target smoothly: by 1.3 at a 1\% collective, 2.9 at 5\%, 3.8 at 10\% and 4.6 at 20\%. Reach does not follow: it is exactly zero at 1, 5 and 10\%, 0.004 at 12\%, 0.03 at 14\%, 0.11 at 16\%, 0.18 at 18\% and 0.30 at 20\%, so reach has the shape of a threshold public good. Below the threshold a member pays (own welfare $-0.011$ at 1\%) for no reach. Above it reach rises faster than under the smooth models, which lowers the altruism a marginal member needs. But reaching 0.30 takes a 20\% collective, about three times what MF or LightGCN need and at least twenty times what two-tower needs, and nobody inside it is better off. % Decision 2026-12-05: slide 13's reach-based thresholds (38e / 9e / 19e) are not in the repository and are stated in words only.
 \src{results/final_tiger/analysis/summary.md; results/final_tiger/analysis/effects.csv}
 \begin{figure}[h]\centering
