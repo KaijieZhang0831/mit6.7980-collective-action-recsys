@@ -1,39 +1,30 @@
 # Collective action across recommender architectures
 
-MIT 6.7980 project. Does the result of Fedorova, Kitch & Podimata (arXiv 2506.04525) —
-a collective of majority users uprating a niche item can improve minority welfare
-under a truncated-SVD recommender — carry over to modern recommenders (MF, two-tower,
-LightGCN, SASRec, TIGER-style generative), and how might a platform respond?
+MIT 6.7980 (Fall 2026) final project. Fedorova, Kitch and Podimata (arXiv 2506.04525) show that under truncated SVD a small collective of mainstream users who uprate a niche item can get it recommended to the niche group without anyone losing. We test whether this still holds with deployed recommenders (MF-BPR, two-tower retrieval, LightGCN, SASRec and a TIGER-style generative recommender), with members who care about their own feed, and with a platform that can react. The simulator runs on synthetic taste-block worlds and on KuaiRec's fully observed block, so true preferences are known. Whether a collective can move the model depends on the architecture. On KuaiRec members pay with their own recommendations, so joining is a dominated strategy in the participation game, and the regularization the platform already prefers for accuracy neutralizes the collective on every model but two-tower.
 
-## MS3 complete → MS4 handoff
-
-Four core models: **615/615** MS3 fits and **20/20** quality checks complete.
-[Start MS4 here](MS4_HANDOFF.md): reusable interfaces, fixed-budget/evaluation protocol,
-environment and data setup. MS4 does not require MS3 weights or completed TIGER experiments.
-[MS3 tables and figures](results/ms3/README.md) are included; large artifacts remain on FASRC.
-
-## MS4: strategic platform (check-in Dec 1)
-
-- **Theory (CPU, ~20 s):** `python experiments/ms4_theory.py` → `results/ms4_theory/` (summary, figure).
-  In the truncated-SVD model, a larger threshold τ (stronger regularization) shrinks Cor. 3.1's feasible
-  collective sizes; the simulated minimum α for Pareto success rises from 2% to 16% on `clean` data.
-- **Experiment (GPU):** `configs/ms4_defense.yaml` = 4 models × 3 `reg` levels × {honest, α=1%, α=5%} × 5 seeds
-  = 180 fits on KuaiRec target 0. On a rented GPU: `bash examples/ms4_rented_gpu.sh 4` (setup, data,
-  smoke test, background run); progress/ETA: `python experiments/ms4_run.py --status --procs 4`.
-  Copy `results/ms4/ms4_v1` home before releasing the machine.
-- **Results (180/180 fits, H100, 2026-11-30):** `python experiments/ms4_analyze.py --run results/ms4/ms4_v1`
-  → [`results/ms4/ms4_v1/analysis/summary.md`](results/ms4/ms4_v1/analysis/summary.md). No intervention is a
-  strict Pareto improvement (0/120). Only TwoTower shows a clear target-group gain (+0.03–0.05 nDCG@10 at α=5%),
-  paid for by participants (≈ −0.10). Strong `reg` removes the effect only for LightGCN, where reg=0.01 is also the
-  welfare- and accuracy-best setting. The tested TwoTower `reg` range barely changes the model, so its defense
-  test is uninformative. Per-user `.npz` outputs are gitignored and stay local.
+The simulator package is `src/carec` (data loaders, recommenders, collective intervention, welfare and theory). Each experiment has its own script in `experiments/` (`ms1_*` to `ms4_*`, then `final_*`) and writes its outputs and `summary.md` to `results/`; run configurations are in `configs/`. The report source is in `report/` and AI use is described in `AI_STATEMENT.md`.
 
 ## Setup
 
+Recorded environment: Python 3.12.8 and PyTorch 2.9.0. Example Linux/CUDA setup:
+
 ```bash
-uv venv .venv --python 3.13
-uv pip install --python .venv/Scripts/python.exe -e ".[dev]"   # Linux/macOS: .venv/bin/python
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu126
+python -m pip install -e ".[dev]" -r requirements/ms3-core.txt
+python -m pytest -q
 ```
+
+MS1 (truncated SVD) needs only `pip install -e ".[dev]"`. TIGER additionally needs `transformers`.
+
+KuaiRec: place `big_matrix.csv`, `small_matrix.csv` and `item_categories.csv` in `data/kuairec/`, or download them ([KuaiRec](https://kuairec.com/), [Zenodo record 18164998](https://zenodo.org/records/18164998)) and build the caches with
+
+```bash
+python experiments/ms3_prepare_data.py --download --prepare
+```
+
+`data/` is gitignored, and so are per-user `.npz` outputs; the summaries, tables and figures in `results/` are tracked.
 
 Resource policy: experiments use at most 50% of CPU threads / GPU memory
 (`resource_fraction` in configs; `carec.resources.limit_resources()` for torch code).
@@ -43,18 +34,43 @@ Resource policy: experiments use at most 50% of CPU threads / GPU memory
 ```
 src/carec/
   data/synthetic.py      majority–minority block generator, picky group, overlap variant, paper toy matrix
-  intervention.py        collective selection (random/stratified/concentrated/heavy/light) + R* -> R~
-  recommenders/          common interface + top-1 with the paper's popularity tie-break; truncated SVD
+  data/kuairec.py        KuaiRec world: big matrix as training log, small matrix as true preferences
+  data/goodreads.py      Goodreads user x genre matrix (paper Sec. 5)
+  worlds.py              true preferences + honest interaction log + group labels
+  interactions.py        interaction-log observation model shared by the learned recommenders
+  intervention.py        collective selection (random/stratified/concentrated/heavy/light) + fake interactions
+  recommenders/          svd.py (the paper's learner), neural.py (MF-BPR, two-tower, LightGCN, SASRec), batched.py
   welfare.py             welfare on the TRUE matrix: per group sum / normalized / hit rate, engagement
+  evaluation.py          held-out accuracy (Recall/NDCG) and welfare for score matrices
   theory.py              Cor. 3.1 sufficient conditions, exact sufficient-eta set, Algorithm 1
   pipeline.py            one trial: R* -> R~ -> fit -> recommend -> welfare (+ Pareto vs honest)
   resources.py           CPU/GPU caps
-configs/ms1.yaml         Milestone 1 config
-experiments/
-  ms1_svd_reproduction.py   Exp A (eta sweep) + Exp B (alpha x eta x composition)
-  ms1_plots.py              figures + results/ms1/summary.md
-tests/test_ms1.py        checks against numbers stated in the paper
+configs/                 one config per experiment; ms3_protocol.md is the MS3 protocol record
+experiments/             ms1_*, ms2_*, ms3_*, ms4_*, final_* (run and analysis scripts)
+examples/                SLURM / rented-GPU launch scripts for the GPU experiments
+results/                 outputs, one folder per experiment, each with a summary.md
+report/                  LaTeX source of the final report
+tests/                   unit tests (MS1 numbers from the paper, MS2, MS4)
 ```
+
+## Reproducing the report
+
+| Report section | Run | Analysis | Results |
+|---|---|---|---|
+| 5.1 reproduction (MS1) | `ms1_svd_reproduction.py`, `ms1_goodreads_genre.py` | `ms1_plots.py` | `results/ms1`, `results/ms1_goodreads` |
+| 5.2 architecture sweep (MS2) | `ms2_run.py --config configs/ms2_{synthetic,kuairec}.yaml --phase all` | `ms2_analyze.py` | `results/ms2` |
+| 5.2 two-tower logQ ablations | `ms2_run.py --config configs/ms2_ablation_*.yaml` | `ms2_kuairec_twotower_logq_compare.py` | `results/ms2_ablation_*`, `results/ms2_kuairec_twotower_logq_compare` |
+| 5.2 two-tower probe | `final_twotower_probe.py` | `final_twotower_probe_analyze.py` | `results/final_twotower_probe` |
+| 5.3 composition: collective activity vs outcome | `ms2_kuairec_overlap.py` (CPU, reuses the MS2 grid) | | `results/ms2_kuairec_overlap` |
+| 5.3 allocation and timing (MS3) | `ms3_suite.py` via `ms3_launch_long.py` | `ms3_summarize.py`, `ms3_export.py` | `results/ms3` |
+| 5.3 prefix strategy | `final_prefix_run.py` | `final_prefix_analyze.py` | `results/final_prefix` |
+| 5.4–5.6 defense grid, participation game, Stackelberg | `final_defense_run.py` | `final_defense_analyze.py`, `final_defense_game.py` | `results/final_defense/final_defense_v1` |
+| 5.5 regret matching | `final_regret_matching.py` (CPU) | | `results/final_regret_matching` |
+| 5.6 theory (MS4) | `ms4_theory.py` (CPU) | | `results/ms4_theory` |
+| Appendix Table 4, first defense experiment (MS4) | `ms4_run.py` | `ms4_analyze.py` | `results/ms4/ms4_v1` |
+| 5.7 generative retrieval | `final_tiger_run.py --prep`, `--quality 30000`, `--task k` | `final_tiger_analyze.py` | `results/final_tiger` |
+
+All scripts are in `experiments/`. The GPU runs are split into shards (`--shard s --nshards S --procs P`, `--status` for progress); `examples/final_*.sbatch` and `examples/ms3_long.sbatch` are the SLURM templates used, and `examples/ms4_rented_gpu.sh` sets up the MS4 run on a rented GPU. The earlier participation-game analysis on the MS2 grid is `final_participation_game.py` (`results/final_participation_game`).
 
 ## Notation
 
